@@ -1,0 +1,62 @@
+{
+  "systeme": "Linux-7.1.5+kali-amd64-x86_64-with-glibc2.43",
+  "architecture": "x86_64",
+  "python": "3.14.7",
+  "catalogue_sha256": "66ffbef5427ff20a3d3f509416d4f30c13c23b337211fb99054ed78b92758b9d",
+  "nb_fiches": 3091,
+  "syntaxe_statique_resultats": {
+    "BASH -N OK (grammaire seule)": 1382,
+    "BASH -N ERREUR (a examiner)": 194,
+    "NON APPLICABLE": 1515
+  },
+  "signalements": {
+    "ip_codée_en_dur": 253,
+    "variable_a_renseigner": 811,
+    "outil_restreint_a_revoir_OSCP": 3,
+    "lanceur_impacket_historique": 26,
+    "placeholder_generique": 105,
+    "crackmapexec": 12
+  },
+  "tools": {
+    "total": 56,
+    "path_executable": 50,
+    "aide_version_ok": 15,
+    "absents": [
+      "enum4linux-ng",
+      "bloodhound-ce-python",
+      "ligolo-ng",
+      "rlwrap",
+      "sqlninja",
+      "powershell"
+    ]
+  },
+  "files": {
+    "total": 12,
+    "presents": 10,
+    "manquants": [
+      "/home/kali/Desktop/script/powersploit",
+      "/home/kali/Desktop/script/PowerSploit"
+    ]
+  },
+  "paquets_dpkg": {
+    "impacket-scripts": "1.10",
+    "python3-impacket": "0.13.0+git20251120-9c2d8b6-0kali1",
+    "netexec": "1.5.1-0kali2",
+    "bloodhound-ce-python": "non installe par dpkg",
+    "bloodhound-python": "non installe par dpkg",
+    "nmap": "7.991+dfsg-1kali1",
+    "ffuf": "2.2.1-1",
+    "gobuster": "3.8.2-1",
+    "peass": "20261006.db34cc85-0kali1"
+  },
+  "tests_executions_commandes_des_fiches": 0,
+  "preuve_de_compatibilite_exploitation": false,
+  "probes_outils_effectuees": true,
+  "securite": "PAS de scans, d'exploitation, de connexion cible ou execution du code des fiches",
+  "limites": [
+    "bash -n ne verifie ni les options ni la compatibilite des outils",
+    "le classement des shells et des outils est heuristique",
+    "PowerShell/CMD necessitent Windows pour etre verifies",
+    "une aide/version reussie ne valide pas l'exploitation"
+  ]
+}

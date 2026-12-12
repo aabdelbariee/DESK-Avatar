@@ -1,0 +1,15 @@
+{
+  "archive": "DESK_Avatar_v2_Dynamique_ExamSafe.zip",
+  "catalogue_entries": 3091,
+  "catalogue_sha256": "10e5d27789acc272e1ea0b5c5848e03fa9f1a7279d008b7c69c2da7e31e5efab",
+  "originaux_verified": 28,
+  "new_modules": [
+    "search.js",
+    "vault.js",
+    "vault_ui.js",
+    "avatar-dynamic.css"
+  ],
+  "code_execution_on_targets": false,
+  "mac_kali_direct_validation": "pending",
+  "test_results": "RAPPORT_VALIDATION_DYNAMIQUE.md"
+}

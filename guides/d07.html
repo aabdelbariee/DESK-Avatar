@@ -1,0 +1,453 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'"><title>Guide statique</title><link rel="stylesheet" href="/assets/guide.css"><link rel="stylesheet" href="/assets/cyberpunk.css"></head><body><nav><img class="guide-avatar" src="/branding/neon-monk.png" alt="OSCP"><a href="/">← Retour au dashboard Exam Safe</a></nav><main><h1>WinPEAS &amp; LinPEAS</h1><body>
+<div>
+<aside>
+<div><div>↗</div><div><strong>PRIVESC ATLAS</strong><small>Cheat Sheet · Edition 2026</small></div></div>
+<div>Accès rapide</div>
+<a>↑ Vue d’ensemble</a>
+<div>▦ Windows · WinPEAS <span>29</span></div>
+<a>Reconnaissance</a><a>Tokens &amp; privilèges</a><a>Services &amp; DLL</a><a>Exécution automatique</a><a>Identifiants &amp; sessions</a><a>Politique &amp; vulnérabilités</a>
+<div>⌘ Linux · LinPEAS <span>33</span></div>
+<a>Reconnaissance</a><a>Sudo &amp; binaires</a><a>Jobs &amp; services</a><a>Fichiers &amp; secrets</a><a>Conteneurs &amp; montages</a><a>Correctifs &amp; politiques</a>
+<div>Documentation</div><a>↗ Sources originales</a>
+<div><strong>Fichier 100 % hors ligne</strong><br/>Recherche, filtres, navigation et copie disponibles sans Internet. Les liens des sources nécessitent une connexion.</div>
+</aside>
+<main id="top">
+<header><div>Référence technique • OSCP / HTB / Lab autorisé</div><h1>Privilege Escalation<br/><span>Cheat Sheet.</span></h1><p>WinPEAS &amp; LinPEAS, réunis en une seule page HTML. Chaque technique apparaît une seule fois, avec commandes utiles, conditions de réussite et liens vers les fiches originales.</p></header>
+<div><div><b>62</b><small>Fiches uniques</small></div><div><b>29</b><small>Windows</small></div><div><b>33</b><small>Linux</small></div><div><b>10</b><small>Sources web</small></div></div>
+<div><div>ⓘ</div><div><b>Lecture rapide :</b> ouvre une fiche pour les commandes. <b>Ctrl+F</b> fonctionne aussi, mais la recherche ci-dessous filtre titres, permissions et snippets. « Critique » signifie fort impact <em>si tous les prérequis sont réunis</em>, pas exploitation garantie. Utilisation sur systèmes autorisés uniquement.</div></div>
+<div><div><div><svg><circle></circle><path></path></svg><label>Rechercher une technique</label><input id="search"/><span>/</span></div><div><button>Tout</button><button>Windows</button><button>Linux</button></div></div><div><div><select id="priority"><option>Toutes les priorités</option><option>Critique</option><option>Élevée</option><option>Moyenne</option><option>Faible</option><option>Base / énumération</option></select><span id="results">62 fiches visibles</span></div><div><button id="expand-all">Tout ouvrir</button><button id="collapse-all">Tout fermer</button><button id="reset">Réinitialiser</button></div></div></div>
+<div id="win-root"><div><div><div>Section I · Windows</div><h2>WinPEAS → Administrator / SYSTEM</h2><p>Tokens · Services · DLL · Tâches · MSI · Credentials · ACL · UAC</p></div><div>⊞</div></div><section id="win-group-1"><div><span>01</span><div><div>Windows · WinPEAS</div><h2>Reconnaissance</h2></div><span>2 fiches</span></div><div><details id="win-01">
+<summary><div>WIN / 01</div><div><h3>Contexte utilisateur &amp; OS</h3><p>Utilisateur, groupes, privilèges, build et correctifs</p></div><div><span>Base</span><span>⌄</span></div></summary>
+<div><div><div><span>CMD / PowerShell</span><button>Copier</button></div><pre id="win-01-0"><code>whoami /all
+whoami /priv
+whoami /groups
+hostname
+systeminfo
+Get-CimInstance Win32_OperatingSystem | Select Caption,Version,BuildNumber,OSArchitecture
+Get-HotFix | Sort-Object InstalledOn -Descending | Select-Object -First 10</code></pre></div><p><strong>Condition :</strong> Point de départ : savoir si le processus est déjà administrateur, et sous quel niveau d’intégrité.</p><div><span>Sources</span><a>CPTS · Windows ↗</a><a>Plaintext · Windows ↗</a></div></div>
+</details>
+<details id="win-02">
+<summary><div>WIN / 02</div><div><h3>WinPEAS / PrivescCheck / PowerUp</h3><p>Enumération automatisée et confirmation des résultats</p></div><div><span>Base</span><span>⌄</span></div></summary>
+<div><div><div><span>PowerShell — outils locaux</span><button>Copier</button></div><pre id="win-02-0"><code>.\winPEASx64.exe
+.\winPEASx64.exe &gt; "$env:TEMP\winpeas.txt"
+. .\PrivescCheck.ps1; Invoke-PrivescCheck -Extended
+. .\PowerUp.ps1; Invoke-AllChecks</code></pre></div><p><strong>Condition :</strong> Les alertes PEAS sont des pistes : toujours contrôler manuellement les ACL et prérequis.</p><div><span>Sources</span><a>PEASS-ng · officiel ↗</a><a>PrivescCheck ↗</a><a>Plaintext · Windows ↗</a></div></div>
+</details></div></section><section id="win-group-2"><div><span>02</span><div><div>Windows · WinPEAS</div><h2>Tokens &amp; privilèges</h2></div><span>6 fiches</span></div><div><details id="win-03">
+<summary><div>WIN / 03</div><div><h3>SeImpersonate / SeAssignPrimaryToken</h3><p>Privilège de token disponible dans whoami /priv</p></div><div><span>Critique</span><span>⌄</span></div></summary>
+<div><div><div><span>CMD</span><button>Copier</button></div><pre id="win-03-0"><code>whoami /priv
+whoami /all</code></pre></div>
+<div><div><span>PowerShell — services pertinents</span><button>Copier</button></div><pre id="win-03-1"><code>Get-Service Spooler
+Get-CimInstance Win32_OperatingSystem | Select Caption,BuildNumber</code></pre></div>
+<div><div><span>Lab — preuve minimale si outil autorisé</span><button>Copier</button></div><pre id="win-03-2"><code># Exemple PrintSpoofer (uniquement si compatible)
+.\PrintSpoofer64.exe -c "cmd /c whoami &gt; C:\Windows\Temp\token-proof.txt"</code></pre></div><p><strong>Condition :</strong> Exige les privilèges corrects et un mécanisme RPC/COM approprié ; les techniques Potato ne sont pas universelles.</p><p>Potato / PrintSpoofer / GodPotato : vérifier la compatibilité avec le build et le contexte du token.</p><div><span>Sources</span><a>CPTS · Windows ↗</a><a>Plaintext · Windows ↗</a><a>InternalAllTheThings · Windows ↗</a></div></div>
+</details>
+<details id="win-04">
+<summary><div>WIN / 04</div><div><h3>SeBackupPrivilege</h3><p>Accès aux données protégées via API de sauvegarde</p></div><div><span>Élevée</span><span>⌄</span></div></summary>
+<div><div><div><span>CMD / PowerShell</span><button>Copier</button></div><pre id="win-04-0"><code>whoami /priv
+whoami /groups
+icacls C:\Windows\System32\config
+# Inspection du mode sauvegarde (sans modifier les fichiers)
+robocopy /? | findstr /i /c:"backup mode"</code></pre></div><p><strong>Condition :</strong> Le privilège seul n’implique pas une lecture avec copy ou Get-Content ; les droits de sauvegarde nécessitent une opération compatible.</p><div><span>Sources</span><a>CPTS · Windows ↗</a><a>InternalAllTheThings · Windows ↗</a></div></div>
+</details>
+<details id="win-05">
+<summary><div>WIN / 05</div><div><h3>SeRestorePrivilege</h3><p>Modification potentielle de fichiers via mécanismes de restauration</p></div><div><span>Élevée</span><span>⌄</span></div></summary>
+<div><div><div><span>CMD</span><button>Copier</button></div><pre id="win-05-0"><code>whoami /priv
+whoami /groups
+icacls "C:\Program Files\Application\service.exe"
+sc.exe qc NomService</code></pre></div><p><strong>Condition :</strong> Confirmer le contexte du token, l’API utilisée et l’objet ciblé avant de conclure à une élévation.</p><div><span>Sources</span><a>CPTS · Windows ↗</a></div></div>
+</details>
+<details id="win-06">
+<summary><div>WIN / 06</div><div><h3>SeTakeOwnershipPrivilege</h3><p>Prise de propriété possible sur un objet protégé</p></div><div><span>Élevée</span><span>⌄</span></div></summary>
+<div><div><div><span>CMD — audit des ACL</span><button>Copier</button></div><pre id="win-06-0"><code>whoami /priv
+whoami /user
+icacls "C:\Path\sensitive-file"
+# Inspection uniquement : pas de changement de propriétaire</code></pre></div><p><strong>Condition :</strong> Devenir propriétaire ne donne pas automatiquement l’accès au contenu ; contrôler DACL, héritage et permissions.</p><div><span>Sources</span><a>CPTS · Windows ↗</a></div></div>
+</details>
+<details id="win-07">
+<summary><div>WIN / 07</div><div><h3>SeDebugPrivilege</h3><p>Accès potentiellement étendu aux processus</p></div><div><span>Élevée</span><span>⌄</span></div></summary>
+<div><div><div><span>CMD</span><button>Copier</button></div><pre id="win-07-0"><code>whoami /priv
+tasklist /v
+tasklist /svc</code></pre></div>
+<div><div><span>PowerShell</span><button>Copier</button></div><pre id="win-07-1"><code>Get-Process | Sort-Object CPU -Descending | Select-Object -First 15 Name,Id,Path</code></pre></div><p><strong>Condition :</strong> PPL, Credential Guard, EDR et l’accès au processus limitent les possibilités ; ne pas supposer l’accès à LSASS.</p><div><span>Sources</span><a>CPTS · Windows ↗</a><a>InternalAllTheThings · Windows ↗</a></div></div>
+</details>
+<details id="win-08">
+<summary><div>WIN / 08</div><div><h3>SeLoadDriver / SeTcb / autres droits</h3><p>Privilèges système inhabituels</p></div><div><span>Élevée</span><span>⌄</span></div></summary>
+<div><div><div><span>CMD</span><button>Copier</button></div><pre id="win-08-0"><code>whoami /priv
+driverquery /v
+sc.exe query type= driver</code></pre></div><p><strong>Condition :</strong> Un driver nécessite notamment des conditions de signature ; SeTcb est un droit très sensible mais rare.</p><div><span>Sources</span><a>CPTS · Windows ↗</a></div></div>
+</details></div></section><section id="win-group-3"><div><span>03</span><div><div>Windows · WinPEAS</div><h2>Services &amp; DLL</h2></div><span>6 fiches</span></div><div><details id="win-09">
+<summary><div>WIN / 09</div><div><h3>SERVICE_CHANGE_CONFIG / droits de service</h3><p>Un utilisateur peut modifier la configuration du service</p></div><div><span>Critique</span><span>⌄</span></div></summary>
+<div><div><div><span>CMD</span><button>Copier</button></div><pre id="win-09-0"><code>sc.exe qc NomService
+sc.exe sdshow NomService
+# Sysinternals AccessChk si disponible
+accesschk.exe -accepteula -uwcqv "Authenticated Users" *</code></pre></div>
+<div><div><span>Lab — preuve contrôlée (si droit confirmé)</span><button>Copier</button></div><pre id="win-09-1"><code># Sauvegarder la configuration originale avant tout test
+sc.exe qc NomService
+# Inspecter d'abord les privilèges, le compte et le redémarrage possible</code></pre></div><p><strong>Condition :</strong> Chercher SERVICE_CHANGE_CONFIG / WRITE_DAC / WRITE_OWNER. Contrôler compte StartName et possibilité de démarrer.</p><div><span>Sources</span><a>CPTS · Windows ↗</a><a>InternalAllTheThings · Windows ↗</a><a>Plaintext · Windows ↗</a></div></div>
+</details>
+<details id="win-10">
+<summary><div>WIN / 10</div><div><h3>Service binary writable</h3><p>Exécutable d’un service privilégié modifiable</p></div><div><span>Critique</span><span>⌄</span></div></summary>
+<div><div><div><span>PowerShell</span><button>Copier</button></div><pre id="win-10-0"><code>Get-CimInstance Win32_Service | Select Name,StartName,PathName,State</code></pre></div>
+<div><div><span>CMD</span><button>Copier</button></div><pre id="win-10-1"><code>icacls "C:\Path\service.exe"
+icacls "C:\Path"</code></pre></div><p><strong>Condition :</strong> Vérifier que le service est privilégié ET que le fichier (ou répertoire critique) est modifiable.</p><div><span>Sources</span><a>CPTS · Windows ↗</a><a>Plaintext · Windows ↗</a></div></div>
+</details>
+<details id="win-11">
+<summary><div>WIN / 11</div><div><h3>Unquoted Service Path</h3><p>Chemin de service avec espaces et sans guillemets</p></div><div><span>Élevée</span><span>⌄</span></div></summary>
+<div><div><div><span>PowerShell</span><button>Copier</button></div><pre id="win-11-0"><code>Get-CimInstance Win32_Service |
+ Where-Object { $_.PathName -match '\s' -and $_.PathName -notmatch '^\s*"' } |
+ Select-Object Name,StartName,PathName</code></pre></div>
+<div><div><span>CMD</span><button>Copier</button></div><pre id="win-11-1"><code>sc.exe qc NomService
+icacls "C:\Program Files"
+icacls "C:\Program Files\Nom Application"</code></pre></div><p><strong>Condition :</strong> Chemin sans guillemets ≠ exploitable à lui seul : il faut un préfixe exécutable inscriptible et un déclenchement possible.</p><div><span>Sources</span><a>CPTS · Windows ↗</a><a>Plaintext · Windows ↗</a><a>InternalAllTheThings · Windows ↗</a></div></div>
+</details>
+<details id="win-12">
+<summary><div>WIN / 12</div><div><h3>DLL Search Order Hijacking</h3><p>DLL manquante chargée depuis un emplacement modifiable</p></div><div><span>Élevée</span><span>⌄</span></div></summary>
+<div><div><div><span>PowerShell</span><button>Copier</button></div><pre id="win-12-0"><code>$env:PATH -split ';'
+Get-CimInstance Win32_Service | Select Name,PathName,StartName</code></pre></div>
+<div><div><span>CMD — permissions</span><button>Copier</button></div><pre id="win-12-1"><code>icacls "C:\Program Files\Application"
+# Avec Procmon : filtre « Result is NAME NOT FOUND » et extension .dll</code></pre></div><p><strong>Condition :</strong> Valider nom exact de DLL, ordre de recherche, architecture x86/x64 et processus privilégié qui la charge.</p><div><span>Sources</span><a>InternalAllTheThings · Windows ↗</a><a>CPTS · Windows ↗</a></div></div>
+</details>
+<details id="win-13">
+<summary><div>WIN / 13</div><div><h3>ACL faibles des dossiers / PATH</h3><p>Dossiers d’applications ou PATH inscriptibles</p></div><div><span>Élevée</span><span>⌄</span></div></summary>
+<div><div><div><span>CMD</span><button>Copier</button></div><pre id="win-13-0"><code>echo %PATH%
+icacls "C:\Program Files\Application"
+icacls "C:\ProgramData\Application"</code></pre></div>
+<div><div><span>PowerShell</span><button>Copier</button></div><pre id="win-13-1"><code>$env:PATH -split ';' | Select-Object -Unique</code></pre></div><p><strong>Condition :</strong> La capacité d’écrire n’est un chemin d’élévation que si un programme privilégié utilise le dossier ou fichier.</p><div><span>Sources</span><a>InternalAllTheThings · Windows ↗</a><a>CPTS · Windows ↗</a></div></div>
+</details>
+<details id="win-14">
+<summary><div>WIN / 14</div><div><h3>Services IIS / app pools</h3><p>Service web et identité de pool applicatif</p></div><div><span>Moyenne</span><span>⌄</span></div></summary>
+<div><div><div><span>PowerShell</span><button>Copier</button></div><pre id="win-14-0"><code>Get-Service W3SVC,WAS -ErrorAction SilentlyContinue
+Get-CimInstance Win32_Service | Where-Object {$_.Name -match 'W3SVC|WAS|IIS'}</code></pre></div>
+<div><div><span>CMD</span><button>Copier</button></div><pre id="win-14-1"><code>whoami /all
+%windir%\system32\inetsrv\appcmd.exe list apppool /text:name 2&gt;nul</code></pre></div><p><strong>Condition :</strong> Rechercher identités de service et secrets de configuration accessibles ; IIS n’implique pas SYSTEM.</p><div><span>Sources</span><a>InternalAllTheThings · Windows ↗</a></div></div>
+</details></div></section><section id="win-group-4"><div><span>04</span><div><div>Windows · WinPEAS</div><h2>Exécution automatique</h2></div><span>4 fiches</span></div><div><details id="win-15">
+<summary><div>WIN / 15</div><div><h3>Scheduled Tasks</h3><p>Tâche privilégiée pointant vers un script modifiable</p></div><div><span>Critique</span><span>⌄</span></div></summary>
+<div><div><div><span>CMD</span><button>Copier</button></div><pre id="win-15-0"><code>schtasks /query /fo LIST /v
+schtasks /query /tn "NomTache" /xml</code></pre></div>
+<div><div><span>PowerShell</span><button>Copier</button></div><pre id="win-15-1"><code>Get-ScheduledTask | Select TaskName,TaskPath,State
+(Get-ScheduledTask -TaskName "NomTache").Actions</code></pre></div><p><strong>Condition :</strong> Confirmer principal d’exécution, chemin exact, ACL du script et prochain déclenchement.</p><div><span>Sources</span><a>CPTS · Windows ↗</a><a>InternalAllTheThings · Windows ↗</a></div></div>
+</details>
+<details id="win-16">
+<summary><div>WIN / 16</div><div><h3>Autoruns / Startup</h3><p>Entrée de démarrage exécutée avec un autre compte</p></div><div><span>Moyenne</span><span>⌄</span></div></summary>
+<div><div><div><span>CMD</span><button>Copier</button></div><pre id="win-16-0"><code>reg query HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run
+reg query HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Run
+icacls "C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Startup"</code></pre></div><p><strong>Condition :</strong> Une entrée HKCU normale s’exécute comme l’utilisateur courant ; distinguer usage légitime et vraie élévation.</p><div><span>Sources</span><a>InternalAllTheThings · Windows ↗</a><a>CPTS · Windows ↗</a></div></div>
+</details>
+<details id="win-17">
+<summary><div>WIN / 17</div><div><h3>AlwaysInstallElevated</h3><p>Deux valeurs Windows Installer à 0x1</p></div><div><span>Critique</span><span>⌄</span></div></summary>
+<div><div><div><span>CMD</span><button>Copier</button></div><pre id="win-17-0"><code>reg query HKCU\SOFTWARE\Policies\Microsoft\Windows\Installer /v AlwaysInstallElevated
+reg query HKLM\SOFTWARE\Policies\Microsoft\Windows\Installer /v AlwaysInstallElevated
+# Nécessite les DEUX clés à 0x1</code></pre></div><p><strong>Condition :</strong> Vérifier les clés HKCU ET HKLM ; tester uniquement avec un MSI inoffensif de laboratoire.</p><div><span>Sources</span><a>CPTS · Windows ↗</a><a>InternalAllTheThings · Windows ↗</a><a>Plaintext · Windows ↗</a></div></div>
+</details>
+<details id="win-18">
+<summary><div>WIN / 18</div><div><h3>Droits du Registre</h3><p>Clé utilisée par un service ou autorun modifiable</p></div><div><span>Élevée</span><span>⌄</span></div></summary>
+<div><div><div><span>PowerShell</span><button>Copier</button></div><pre id="win-18-0"><code>Get-Acl 'HKLM:\SYSTEM\CurrentControlSet\Services\NomService' | Format-List
+Get-Acl 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Run' | Format-List</code></pre></div>
+<div><div><span>CMD</span><button>Copier</button></div><pre id="win-18-1"><code>reg query HKLM\SYSTEM\CurrentControlSet\Services\NomService</code></pre></div><p><strong>Condition :</strong> Ne conclure qu’après avoir identifié le consommateur privilégié et les droits de modification réels.</p><div><span>Sources</span><a>PrivescCheck ↗</a><a>InternalAllTheThings · Windows ↗</a></div></div>
+</details></div></section><section id="win-group-5"><div><span>05</span><div><div>Windows · WinPEAS</div><h2>Identifiants &amp; sessions</h2></div><span>6 fiches</span></div><div><details id="win-19">
+<summary><div>WIN / 19</div><div><h3>Credential Manager / runas saved</h3><p>Identifiants enregistrés et contexte runas</p></div><div><span>Élevée</span><span>⌄</span></div></summary>
+<div><div><div><span>CMD</span><button>Copier</button></div><pre id="win-19-0"><code>cmdkey /list
+whoami /all
+# Lab : seulement avec une entrée déjà configurée et autorisée
+runas /savecred /user:LAB\Administrator "cmd /c whoami"</code></pre></div><p><strong>Condition :</strong> cmdkey liste les cibles et identités, pas le mot de passe ; runas /savecred dépend d’identifiants mis en cache.</p><div><span>Sources</span><a>CPTS · Windows ↗</a><a>LOLBAS ↗</a></div></div>
+</details>
+<details id="win-20">
+<summary><div>WIN / 20</div><div><h3>Autologon Registry</h3><p>DefaultUserName / DefaultPassword / AutoAdminLogon</p></div><div><span>Élevée</span><span>⌄</span></div></summary>
+<div><div><div><span>CMD</span><button>Copier</button></div><pre id="win-20-0"><code>reg query "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon" /v AutoAdminLogon
+reg query "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon" /v DefaultUserName
+reg query "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon" /v DefaultPassword</code></pre></div><p><strong>Condition :</strong> Une valeur DefaultPassword lisible révèle une mauvaise configuration ; éviter de reproduire le secret dans le rapport.</p><div><span>Sources</span><a>CPTS · Windows ↗</a><a>InternalAllTheThings · Windows ↗</a></div></div>
+</details>
+<details id="win-21">
+<summary><div>WIN / 21</div><div><h3>Unattend / fichiers de configuration</h3><p>Fichiers d’installation et applicatifs sensibles</p></div><div><span>Élevée</span><span>⌄</span></div></summary>
+<div><div><div><span>PowerShell</span><button>Copier</button></div><pre id="win-21-0"><code>Get-ChildItem C:\Windows\Panther,C:\Windows\System32\Sysprep -Include *unattend*.xml -Recurse -ErrorAction SilentlyContinue
+Get-ChildItem C:\inetpub -Include *.config,web.config -Recurse -ErrorAction SilentlyContinue</code></pre></div><p><strong>Condition :</strong> Vérifier les ACL puis examiner uniquement les fichiers dans le périmètre du test.</p><div><span>Sources</span><a>InternalAllTheThings · Windows ↗</a><a>Plaintext · Windows ↗</a></div></div>
+</details>
+<details id="win-22">
+<summary><div>WIN / 22</div><div><h3>PowerShell History / Transcript</h3><p>Historique de commandes contenant des secrets</p></div><div><span>Moyenne</span><span>⌄</span></div></summary>
+<div><div><div><span>PowerShell</span><button>Copier</button></div><pre id="win-22-0"><code>Get-PSReadLineOption | Select-Object HistorySavePath
+Get-ChildItem "$env:APPDATA\Microsoft\Windows\PowerShell\PSReadLine" -ErrorAction SilentlyContinue
+Get-ChildItem "$env:USERPROFILE\Documents" -Filter '*transcript*' -Recurse -ErrorAction SilentlyContinue</code></pre></div><p><strong>Condition :</strong> Ne pas exfiltrer les historiques ; supprimer les secrets de toute capture de preuve.</p><div><span>Sources</span><a>InternalAllTheThings · Windows ↗</a><a>CPTS · Windows ↗</a></div></div>
+</details>
+<details id="win-23">
+<summary><div>WIN / 23</div><div><h3>DPAPI / clés &amp; profils</h3><p>Secrets protégés liés à un profil Windows</p></div><div><span>Moyenne</span><span>⌄</span></div></summary>
+<div><div><div><span>CMD</span><button>Copier</button></div><pre id="win-23-0"><code>whoami /user
+cmdkey /list
+dir /a "%APPDATA%\Microsoft\Protect"
+dir /a "%LOCALAPPDATA%\Microsoft\Credentials"</code></pre></div><p><strong>Condition :</strong> DPAPI dépend de l’identité, des clés et de la session ; l’existence des fichiers ne suffit pas à les déchiffrer.</p><div><span>Sources</span><a>InternalAllTheThings · Windows ↗</a></div></div>
+</details>
+<details id="win-24">
+<summary><div>WIN / 24</div><div><h3>Profils / sessions utilisateurs</h3><p>Présence de sessions et membres administrateurs</p></div><div><span>Moyenne</span><span>⌄</span></div></summary>
+<div><div><div><span>CMD</span><button>Copier</button></div><pre id="win-24-0"><code>query user
+net user
+net localgroup administrators
+net localgroup "Remote Management Users"</code></pre></div>
+<div><div><span>PowerShell</span><button>Copier</button></div><pre id="win-24-1"><code>Get-LocalGroupMember Administrators</code></pre></div><p><strong>Condition :</strong> Chercher une mauvaise séparation des droits ; une session ouverte n’implique pas une possibilité d’usurpation.</p><div><span>Sources</span><a>CPTS · Windows ↗</a></div></div>
+</details></div></section><section id="win-group-6"><div><span>06</span><div><div>Windows · WinPEAS</div><h2>Politique &amp; vulnérabilités</h2></div><span>5 fiches</span></div><div><details id="win-25">
+<summary><div>WIN / 25</div><div><h3>UAC / integrity level</h3><p>Compte admin filtré par UAC</p></div><div><span>Moyenne</span><span>⌄</span></div></summary>
+<div><div><div><span>CMD</span><button>Copier</button></div><pre id="win-25-0"><code>whoami /groups
+reg query HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System /v EnableLUA
+reg query HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System /v ConsentPromptBehaviorAdmin</code></pre></div><p><strong>Condition :</strong> Un contournement UAC ne transforme pas un utilisateur standard en administrateur.</p><div><span>Sources</span><a>CPTS · Windows ↗</a></div></div>
+</details>
+<details id="win-26">
+<summary><div>WIN / 26</div><div><h3>AppLocker / Defender / ASR</h3><p>Restrictions d’exécution et protections actives</p></div><div><span>Base</span><span>⌄</span></div></summary>
+<div><div><div><span>PowerShell</span><button>Copier</button></div><pre id="win-26-0"><code>Get-AppLockerPolicy -Effective -ErrorAction SilentlyContinue
+Get-MpComputerStatus | Select AMServiceEnabled,AntivirusEnabled,RealTimeProtectionEnabled</code></pre></div><p><strong>Condition :</strong> État des protections à documenter sans les désactiver.</p><div><span>Sources</span><a>LOLBAS ↗</a><a>CPTS · Windows ↗</a></div></div>
+</details>
+<details id="win-27">
+<summary><div>WIN / 27</div><div><h3>Groupes privilégiés Windows</h3><p>Backup Operators, Server Operators, Administrators</p></div><div><span>Élevée</span><span>⌄</span></div></summary>
+<div><div><div><span>CMD</span><button>Copier</button></div><pre id="win-27-0"><code>whoami /all
+net localgroup
+net localgroup "Backup Operators"
+net localgroup "Administrators"</code></pre></div><p><strong>Condition :</strong> Le risque dépend des politiques locales et des objets accessibles, notamment sur un contrôleur de domaine.</p><div><span>Sources</span><a>CPTS · Windows ↗</a></div></div>
+</details>
+<details id="win-28">
+<summary><div>WIN / 28</div><div><h3>Correctifs / vulnérabilités locales</h3><p>Versions de noyau et services non corrigés</p></div><div><span>Moyenne</span><span>⌄</span></div></summary>
+<div><div><div><span>CMD</span><button>Copier</button></div><pre id="win-28-0"><code>ver
+systeminfo
+wmic qfe list brief</code></pre></div>
+<div><div><span>PowerShell</span><button>Copier</button></div><pre id="win-28-1"><code>Get-HotFix | Sort-Object InstalledOn -Descending | Select-Object -First 15</code></pre></div><p><strong>Condition :</strong> Croiser le build exact et les KB avec les avis éditeur ; vérifier applicabilité avant toute PoC.</p><div><span>Sources</span><a>CPTS · Windows ↗</a></div></div>
+</details>
+<details id="win-29">
+<summary><div>WIN / 29</div><div><h3>Alternate Data Streams / LOLBins</h3><p>Exécutables Microsoft utilisables dans des chaînes d’exécution</p></div><div><span>Faible</span><span>⌄</span></div></summary>
+<div><div><div><span>CMD</span><button>Copier</button></div><pre id="win-29-0"><code>dir /r "C:\ProgramData"
+where certutil
+where msiexec
+where bitsadmin</code></pre></div><p><strong>Condition :</strong> LOLBAS répertorie des fonctions natives ; leur présence seule ne représente pas une vulnérabilité.</p><div><span>Sources</span><a>LOLBAS ↗</a></div></div>
+</details></div></section></div>
+<div id="lin-root"><div><div><div>Section II · Linux</div><h2>LinPEAS → root</h2><p>sudo · SUID · Capabilities · cron · systemd · Fichiers · Docker · NFS</p></div><div>⌘</div></div><section id="lin-group-1"><div><span>01</span><div><div>Linux · LinPEAS</div><h2>Reconnaissance</h2></div><span>2 fiches</span></div><div><details id="lin-01">
+<summary><div>LIN / 01</div><div><h3>Contexte Linux initial</h3><p>UID / groupes / noyau / distro / environnement</p></div><div><span>Base</span><span>⌄</span></div></summary>
+<div><div><div><span>Bash</span><button>Copier</button></div><pre id="lin-01-0"><code>id; whoami; groups
+hostname; uname -a
+cat /etc/os-release
+printf '%s\n' "$PATH"
+sudo -l
+arch</code></pre></div><p><strong>Condition :</strong> Le résultat sudo -l vaut souvent plus que des minutes de scan.</p><div><span>Sources</span><a>CPTS · Linux ↗</a><a>Plaintext · Linux ↗</a></div></div>
+</details>
+<details id="lin-02">
+<summary><div>LIN / 02</div><div><h3>LinPEAS / LSE / pspy</h3><p>Automatisation des contrôles et observation des jobs</p></div><div><span>Base</span><span>⌄</span></div></summary>
+<div><div><div><span>Bash — outils déjà présents</span><button>Copier</button></div><pre id="lin-02-0"><code>bash ./linpeas.sh
+bash ./linpeas.sh -a &gt; /tmp/linpeas-report.txt 2&gt;&amp;1
+./lse.sh -l 1
+./pspy64</code></pre></div><p><strong>Condition :</strong> LinPEAS remonte des candidats, pspy observe les processus ; confirmer manuellement chaque résultat.</p><div><span>Sources</span><a>PEASS-ng · officiel ↗</a><a>CPTS · Linux ↗</a><a>InternalAllTheThings · Linux ↗</a></div></div>
+</details></div></section><section id="lin-group-2"><div><span>02</span><div><div>Linux · LinPEAS</div><h2>Sudo &amp; binaires</h2></div><span>7 fiches</span></div><div><details id="lin-03">
+<summary><div>LIN / 03</div><div><h3>Sudo NOPASSWD / GTFOBins</h3><p>Commande exécutée comme root sans mot de passe</p></div><div><span>Critique</span><span>⌄</span></div></summary>
+<div><div><div><span>Bash</span><button>Copier</button></div><pre id="lin-03-0"><code>sudo -l
+sudo -V
+# Exemple LAB si find autorisé sans restriction :
+sudo find . -exec /bin/sh \; -quit
+# Exemple LAB si env autorisé :
+sudo env /bin/sh</code></pre></div><p><strong>Condition :</strong> Respecter les restrictions sudoers (arguments autorisés, NOEXEC, secure_path, setenv) ; chercher la fonction Sudo sur GTFOBins.</p><div><span>Sources</span><a>CPTS · Linux ↗</a><a>GTFOBins ↗</a><a>Plaintext · Linux ↗</a></div></div>
+</details>
+<details id="lin-04">
+<summary><div>LIN / 04</div><div><h3>SUID / SGID</h3><p>Binaire avec bit SUID ou SGID, notamment propriétaire root</p></div><div><span>Critique</span><span>⌄</span></div></summary>
+<div><div><div><span>Bash</span><button>Copier</button></div><pre id="lin-04-0"><code>find / -type f -perm -4000 2&gt;/dev/null
+find / -type f -perm -2000 2&gt;/dev/null
+stat /chemin/binaire
+# LAB : si find est SUID-root et permet -exec :
+/chemin/find . -exec /bin/sh -p \; -quit</code></pre></div><p><strong>Condition :</strong> Un SUID root est seulement un candidat ; le binaire doit offrir une fonction réutilisable et préserver l’eUID.</p><div><span>Sources</span><a>CPTS · Linux ↗</a><a>GTFOBins ↗</a><a>InternalAllTheThings · Linux ↗</a></div></div>
+</details>
+<details id="lin-05">
+<summary><div>LIN / 05</div><div><h3>Linux Capabilities</h3><p>cap_setuid, cap_dac_override, cap_sys_admin, etc.</p></div><div><span>Critique</span><span>⌄</span></div></summary>
+<div><div><div><span>Bash</span><button>Copier</button></div><pre id="lin-05-0"><code>getcap -r / 2&gt;/dev/null
+getpcaps $$
+grep '^Cap' /proc/self/status
+# LAB : python3 avec cap_setuid=ep uniquement :
+python3 -c 'import os; os.setuid(0); os.system("/bin/sh")'</code></pre></div><p><strong>Condition :</strong> Le flag de capability n’est pas une garantie : vérifier effective/permitted, bounding set et namespaces.</p><div><span>Sources</span><a>CPTS · Linux ↗</a><a>InternalAllTheThings · Linux ↗</a><a>GTFOBins ↗</a></div></div>
+</details>
+<details id="lin-06">
+<summary><div>LIN / 06</div><div><h3>Sudo env_keep / LD_PRELOAD</h3><p>Variables d’environnement préservées par sudo</p></div><div><span>Élevée</span><span>⌄</span></div></summary>
+<div><div><div><span>Bash</span><button>Copier</button></div><pre id="lin-06-0"><code>sudo -l
+sudo -V | grep -Ei 'env|path'
+env | grep -E "^(PATH|LD_PRELOAD|LD_LIBRARY_PATH)="</code></pre></div><p><strong>Condition :</strong> Un mécanisme LD_PRELOAD n’est possible que si la configuration sudo / chargeur conserve effectivement la variable.</p><div><span>Sources</span><a>CPTS · Linux ↗</a><a>InternalAllTheThings · Linux ↗</a></div></div>
+</details>
+<details id="lin-07">
+<summary><div>LIN / 07</div><div><h3>Sudo wildcards / scripts autorisés</h3><p>Arguments libres ou commandes utilitaires avec options dangereuses</p></div><div><span>Élevée</span><span>⌄</span></div></summary>
+<div><div><div><span>Bash</span><button>Copier</button></div><pre id="lin-07-0"><code>sudo -l
+# Examiner la règle exacte, jokers et arguments :
+ls -l /opt/scripts/
+namei -l /opt/scripts/backup.sh</code></pre></div><p><strong>Condition :</strong> Les wildcards, options et chemins relatifs peuvent modifier ce que sudo exécute ; analyser la règle exacte.</p><div><span>Sources</span><a>CPTS · Linux ↗</a></div></div>
+</details>
+<details id="lin-08">
+<summary><div>LIN / 08</div><div><h3>Sudoedit / éditeur externe</h3><p>Droits sudoedit sur des chemins sensibles</p></div><div><span>Moyenne</span><span>⌄</span></div></summary>
+<div><div><div><span>Bash</span><button>Copier</button></div><pre id="lin-08-0"><code>sudo -l
+sudo -V | head -n 5
+command -v sudoedit
+# Évaluer les variables EDITOR / VISUAL / SUDO_EDITOR selon la politique
+printf '%s\n' "$EDITOR" "$VISUAL" "$SUDO_EDITOR"</code></pre></div><p><strong>Condition :</strong> Les anciennes failles sudoedit sont version-dépendantes ; correctifs distribution à confirmer.</p><div><span>Sources</span><a>CPTS · Linux ↗</a></div></div>
+</details>
+<details id="lin-09">
+<summary><div>LIN / 09</div><div><h3>doas / alternatives sudo</h3><p>Règles doas permettant une élévation contrôlée</p></div><div><span>Élevée</span><span>⌄</span></div></summary>
+<div><div><div><span>Bash</span><button>Copier</button></div><pre id="lin-09-0"><code>command -v doas
+cat /etc/doas.conf 2&gt;/dev/null
+doas -n id 2&gt;/dev/null</code></pre></div><p><strong>Condition :</strong> La règle doas doit explicitement autoriser l’exécution en tant qu’un utilisateur plus privilégié.</p><div><span>Sources</span><a>InternalAllTheThings · Linux ↗</a></div></div>
+</details></div></section><section id="lin-group-3"><div><span>03</span><div><div>Linux · LinPEAS</div><h2>Jobs &amp; services</h2></div><span>7 fiches</span></div><div><details id="lin-10">
+<summary><div>LIN / 10</div><div><h3>Cron root / scripts modifiables</h3><p>Cron lance un script modifiable par un compte faible</p></div><div><span>Critique</span><span>⌄</span></div></summary>
+<div><div><div><span>Bash</span><button>Copier</button></div><pre id="lin-10-0"><code>cat /etc/crontab
+ls -la /etc/cron.d /etc/cron.daily
+crontab -l
+namei -l /opt/scripts/backup.sh
+getfacl /opt/scripts/backup.sh</code></pre></div><p><strong>Condition :</strong> Ne pas modifier un script tant que le propriétaire, le contexte root et le déclenchement ne sont pas confirmés.</p><div><span>Sources</span><a>CPTS · Linux ↗</a><a>InternalAllTheThings · Linux ↗</a></div></div>
+</details>
+<details id="lin-11">
+<summary><div>LIN / 11</div><div><h3>systemd services</h3><p>Unit file, ExecStart ou EnvironmentFile modifiable</p></div><div><span>Critique</span><span>⌄</span></div></summary>
+<div><div><div><span>Bash</span><button>Copier</button></div><pre id="lin-11-0"><code>systemctl list-units --type=service --all
+systemctl cat nom.service
+systemctl show nom.service -p User -p ExecStart -p FragmentPath
+namei -l /opt/app/start.sh</code></pre></div><p><strong>Condition :</strong> Rechercher un fichier exploité par root, et non simplement une unit appartenant à l’utilisateur.</p><div><span>Sources</span><a>CPTS · Linux ↗</a><a>InternalAllTheThings · Linux ↗</a></div></div>
+</details>
+<details id="lin-12">
+<summary><div>LIN / 12</div><div><h3>systemd timers</h3><p>Timer privilégié qui déclenche un service ou script</p></div><div><span>Élevée</span><span>⌄</span></div></summary>
+<div><div><div><span>Bash</span><button>Copier</button></div><pre id="lin-12-0"><code>systemctl list-timers --all
+systemctl cat nom.timer
+systemctl cat nom.service</code></pre></div><p><strong>Condition :</strong> Distinguer le timer de l’unité service appelée ; vérifier les permissions de la commande réelle.</p><div><span>Sources</span><a>InternalAllTheThings · Linux ↗</a><a>CPTS · Linux ↗</a></div></div>
+</details>
+<details id="lin-13">
+<summary><div>LIN / 13</div><div><h3>PATH Hijacking</h3><p>Commande invoquée sans chemin absolu par un processus root</p></div><div><span>Élevée</span><span>⌄</span></div></summary>
+<div><div><div><span>Bash</span><button>Copier</button></div><pre id="lin-13-0"><code>printf '%s\n' "$PATH" | tr ':' '\n'
+command -v python3
+find /opt /usr/local -type d -writable 2&gt;/dev/null
+# Examiner les commandes SANS chemin absolu dans les scripts privilégiés</code></pre></div><p><strong>Condition :</strong> Exige un dossier contrôlable placé avant le véritable exécutable dans le PATH du processus privilégié.</p><div><span>Sources</span><a>CPTS · Linux ↗</a><a>InternalAllTheThings · Linux ↗</a></div></div>
+</details>
+<details id="lin-14">
+<summary><div>LIN / 14</div><div><h3>Shared Libraries / RPATH</h3><p>Bibliothèque chargée depuis un répertoire inscriptible</p></div><div><span>Élevée</span><span>⌄</span></div></summary>
+<div><div><div><span>Bash</span><button>Copier</button></div><pre id="lin-14-0"><code>file /chemin/binaire
+readelf -d /chemin/binaire | grep -E '(RPATH|RUNPATH|NEEDED)'
+ldd /chemin/binaire
+namei -l /chemin/libfoo.so</code></pre></div><p><strong>Condition :</strong> En mode secure-execution, LD_PRELOAD est généralement filtré pour les binaires SUID ; utiliser l’ordre de chargement réel.</p><div><span>Sources</span><a>CPTS · Linux ↗</a></div></div>
+</details>
+<details id="lin-15">
+<summary><div>LIN / 15</div><div><h3>Tar / Wildcard injection</h3><p>Scripts root utilisant tar avec wildcard sur fichiers contrôlés</p></div><div><span>Élevée</span><span>⌄</span></div></summary>
+<div><div><div><span>Bash</span><button>Copier</button></div><pre id="lin-15-0"><code>grep -R --line-number 'tar ' /etc/cron* /opt 2&gt;/dev/null
+ls -la /opt/backup
+namei -l /opt/backup</code></pre></div><p><strong>Condition :</strong> Dépend de l’emplacement du wildcard, du programme et des noms de fichiers autorisés ; ne pas créer de fichiers d’attaque hors lab.</p><div><span>Sources</span><a>CPTS · Linux ↗</a></div></div>
+</details>
+<details id="lin-16">
+<summary><div>LIN / 16</div><div><h3>Processus privilégiés &amp; écoute réseau</h3><p>Service root accessible en local</p></div><div><span>Moyenne</span><span>⌄</span></div></summary>
+<div><div><div><span>Bash</span><button>Copier</button></div><pre id="lin-16-0"><code>ps aux | grep -E '^root|^UID'
+ss -lntup
+systemctl --type=service --state=running
+ls -la /etc/init.d</code></pre></div><p><strong>Condition :</strong> Vérifier authentification, versions et fichiers de configuration exposés localement.</p><div><span>Sources</span><a>InternalAllTheThings · Linux ↗</a><a>CPTS · Linux ↗</a></div></div>
+</details></div></section><section id="lin-group-4"><div><span>04</span><div><div>Linux · LinPEAS</div><h2>Fichiers &amp; secrets</h2></div><span>7 fiches</span></div><div><details id="lin-17">
+<summary><div>LIN / 17</div><div><h3>/etc/passwd / shadow / sudoers writable</h3><p>Fichiers système critiques modifiables</p></div><div><span>Critique</span><span>⌄</span></div></summary>
+<div><div><div><span>Bash</span><button>Copier</button></div><pre id="lin-17-0"><code>ls -l /etc/passwd /etc/shadow /etc/sudoers
+ls -ld /etc/sudoers.d
+getfacl /etc/passwd /etc/shadow /etc/sudoers
+find /etc -type f -writable 2&gt;/dev/null</code></pre></div><p><strong>Condition :</strong> Modifier ces fichiers peut casser l’authentification : pour le rapport, relever d’abord la mauvaise permission.</p><div><span>Sources</span><a>CPTS · Linux ↗</a><a>InternalAllTheThings · Linux ↗</a></div></div>
+</details>
+<details id="lin-18">
+<summary><div>LIN / 18</div><div><h3>ACL &amp; répertoires écriture</h3><p>Écriture inattendue sous /etc, /opt, /usr/local</p></div><div><span>Élevée</span><span>⌄</span></div></summary>
+<div><div><div><span>Bash</span><button>Copier</button></div><pre id="lin-18-0"><code>find /etc /opt /usr/local -type f -writable 2&gt;/dev/null
+find /etc /opt /usr/local -type d -writable 2&gt;/dev/null
+getfacl /chemin/fichier
+namei -l /chemin/fichier</code></pre></div><p><strong>Condition :</strong> Tester à chaque niveau du chemin, en tenant compte des ACL, groupes et des montages.</p><div><span>Sources</span><a>CPTS · Linux ↗</a><a>InternalAllTheThings · Linux ↗</a></div></div>
+</details>
+<details id="lin-19">
+<summary><div>LIN / 19</div><div><h3>SSH keys / authorized_keys</h3><p>Clés et fichiers SSH exposés ou modifiables</p></div><div><span>Élevée</span><span>⌄</span></div></summary>
+<div><div><div><span>Bash</span><button>Copier</button></div><pre id="lin-19-0"><code>ls -ld ~/.ssh
+ls -la ~/.ssh
+find /home -name authorized_keys -o -name id_rsa 2&gt;/dev/null
+stat ~/.ssh/authorized_keys 2&gt;/dev/null</code></pre></div><p><strong>Condition :</strong> Ne pas reproduire de clé privée ni modifier authorized_keys hors scénario autorisé.</p><div><span>Sources</span><a>CPTS · Linux ↗</a><a>InternalAllTheThings · Linux ↗</a></div></div>
+</details>
+<details id="lin-20">
+<summary><div>LIN / 20</div><div><h3>Fichiers de configuration applicatifs</h3><p>Secrets dans .env, config, web roots</p></div><div><span>Élevée</span><span>⌄</span></div></summary>
+<div><div><div><span>Bash</span><button>Copier</button></div><pre id="lin-20-0"><code>find /var/www /opt -type f \( -name '.env' -o -name '*.ini' -o -name '*.conf' \) 2&gt;/dev/null
+find /var/www -name 'wp-config.php' -o -name 'config.php' 2&gt;/dev/null
+ls -la /var/www 2&gt;/dev/null</code></pre></div><p><strong>Condition :</strong> Inspecter uniquement les fichiers autorisés et masquer les valeurs sensibles dans les preuves.</p><div><span>Sources</span><a>InternalAllTheThings · Linux ↗</a><a>CPTS · Linux ↗</a></div></div>
+</details>
+<details id="lin-21">
+<summary><div>LIN / 21</div><div><h3>History / environment / proc</h3><p>Historique et variables d’environnement d’un processus</p></div><div><span>Moyenne</span><span>⌄</span></div></summary>
+<div><div><div><span>Bash</span><button>Copier</button></div><pre id="lin-21-0"><code>env
+ls -la ~/.bash_history ~/.zsh_history 2&gt;/dev/null
+ls -la /proc/self/environ
+ps auxww</code></pre></div><p><strong>Condition :</strong> Les données proc sont limitées par UID / hidepid et peuvent contenir des secrets ; limiter leur exposition.</p><div><span>Sources</span><a>InternalAllTheThings · Linux ↗</a><a>CPTS · Linux ↗</a></div></div>
+</details>
+<details id="lin-22">
+<summary><div>LIN / 22</div><div><h3>Backups / fichiers oubliés</h3><p>Archives ou sauvegardes sensibles accessibles</p></div><div><span>Moyenne</span><span>⌄</span></div></summary>
+<div><div><div><span>Bash</span><button>Copier</button></div><pre id="lin-22-0"><code>find /home /opt /var/backups -type f \( -name '*.bak' -o -name '*.old' -o -name '*.zip' -o -name '*.sql' \) 2&gt;/dev/null
+ls -la /var/backups</code></pre></div><p><strong>Condition :</strong> La présence d’une sauvegarde ne prouve pas qu’elle permet de devenir root.</p><div><span>Sources</span><a>CPTS · Linux ↗</a><a>InternalAllTheThings · Linux ↗</a></div></div>
+</details>
+<details id="lin-23">
+<summary><div>LIN / 23</div><div><h3>Sockets tmux / screen</h3><p>Session multiplexer d’un autre utilisateur accessible</p></div><div><span>Élevée</span><span>⌄</span></div></summary>
+<div><div><div><span>Bash</span><button>Copier</button></div><pre id="lin-23-0"><code>find /tmp -maxdepth 3 -type s 2&gt;/dev/null
+ls -la /tmp/tmux-* 2&gt;/dev/null
+tmux ls 2&gt;/dev/null</code></pre></div><p><strong>Condition :</strong> Un accès réel au socket et l’identité du serveur déterminent l’impact.</p><div><span>Sources</span><a>InternalAllTheThings · Linux ↗</a></div></div>
+</details></div></section><section id="lin-group-5"><div><span>05</span><div><div>Linux · LinPEAS</div><h2>Conteneurs &amp; montages</h2></div><span>6 fiches</span></div><div><details id="lin-24">
+<summary><div>LIN / 24</div><div><h3>Groupe docker + démon rootful</h3><p>Accès au socket de gestion des conteneurs hôtes</p></div><div><span>Critique</span><span>⌄</span></div></summary>
+<div><div><div><span>Bash</span><button>Copier</button></div><pre id="lin-24-0"><code>id
+groups
+ls -l /var/run/docker.sock
+docker info 2&gt;/dev/null
+docker context ls</code></pre></div><p><strong>Condition :</strong> Un socket docker rootful accessible est généralement critique ; avec Docker rootless l’impact peut être réduit.</p><div><span>Sources</span><a>CPTS · Linux ↗</a><a>InternalAllTheThings · Linux ↗</a></div></div>
+</details>
+<details id="lin-25">
+<summary><div>LIN / 25</div><div><h3>LXD / LXC privilégié</h3><p>Groupe lxd et gestion de conteneurs</p></div><div><span>Élevée</span><span>⌄</span></div></summary>
+<div><div><div><span>Bash</span><button>Copier</button></div><pre id="lin-25-0"><code>id
+command -v lxc &amp;&amp; lxc list
+lxc profile list 2&gt;/dev/null
+lxc config show NOM_CONTENEUR --expanded 2&gt;/dev/null</code></pre></div><p><strong>Condition :</strong> La gestion des profils, mounts et security.privileged détermine l’impact réel.</p><div><span>Sources</span><a>InternalAllTheThings · Linux ↗</a><a>CPTS · Linux ↗</a></div></div>
+</details>
+<details id="lin-26">
+<summary><div>LIN / 26</div><div><h3>Évasion de conteneur : contexte</h3><p>Capabilities / mounts / namespaces trop permissifs</p></div><div><span>Élevée</span><span>⌄</span></div></summary>
+<div><div><div><span>Bash</span><button>Copier</button></div><pre id="lin-26-0"><code>test -f /.dockerenv &amp;&amp; echo docker
+cat /proc/1/cgroup
+cat /proc/self/uid_map
+mount | head -n 25
+capsh --print 2&gt;/dev/null</code></pre></div><p><strong>Condition :</strong> Une capability dans un user namespace n’est pas automatiquement équivalente à root sur l’hôte.</p><div><span>Sources</span><a>CPTS · Linux ↗</a><a>InternalAllTheThings · Linux ↗</a></div></div>
+</details>
+<details id="lin-27">
+<summary><div>LIN / 27</div><div><h3>NFS no_root_squash</h3><p>Export NFS conservant UID 0 du client</p></div><div><span>Critique</span><span>⌄</span></div></summary>
+<div><div><div><span>Bash — serveur</span><button>Copier</button></div><pre id="lin-27-0"><code>cat /etc/exports 2&gt;/dev/null
+exportfs -v 2&gt;/dev/null
+findmnt -t nfs,nfs4</code></pre></div>
+<div><div><span>Bash — depuis un client autorisé</span><button>Copier</button></div><pre id="lin-27-1"><code>showmount -e SERVEUR_NFS</code></pre></div><p><strong>Condition :</strong> Nécessite un export accessible, des permissions compatibles et une configuration effective no_root_squash.</p><div><span>Sources</span><a>CPTS · Linux ↗</a><a>InternalAllTheThings · Linux ↗</a></div></div>
+</details>
+<details id="lin-28">
+<summary><div>LIN / 28</div><div><h3>Filesystem mount / fstab</h3><p>Montages exposant des chemins privilégiés</p></div><div><span>Élevée</span><span>⌄</span></div></summary>
+<div><div><div><span>Bash</span><button>Copier</button></div><pre id="lin-28-0"><code>findmnt
+cat /etc/fstab
+mount | grep -E '(nfs|cifs|overlay|bind)'
+lsblk -f</code></pre></div><p><strong>Condition :</strong> Documenter les permissions de montage (rw, nosuid, nodev, uid/gid, bind) et le propriétaire réel.</p><div><span>Sources</span><a>CPTS · Linux ↗</a><a>InternalAllTheThings · Linux ↗</a></div></div>
+</details>
+<details id="lin-29">
+<summary><div>LIN / 29</div><div><h3>Groupes disk / adm / shadow</h3><p>Accès potentiellement sensible par appartenance au groupe</p></div><div><span>Élevée</span><span>⌄</span></div></summary>
+<div><div><div><span>Bash</span><button>Copier</button></div><pre id="lin-29-0"><code>id
+groups
+getent group disk
+getent group shadow
+getent group adm
+ls -l /dev/sd* 2&gt;/dev/null</code></pre></div><p><strong>Condition :</strong> Les droits concrets sur les ressources comptent davantage que le nom du groupe.</p><div><span>Sources</span><a>CPTS · Linux ↗</a></div></div>
+</details></div></section><section id="lin-group-6"><div><span>06</span><div><div>Linux · LinPEAS</div><h2>Correctifs &amp; politiques</h2></div><span>4 fiches</span></div><div><details id="lin-30">
+<summary><div>LIN / 30</div><div><h3>Kernel / OS / paquets</h3><p>Version potentiellement vulnérable</p></div><div><span>Moyenne</span><span>⌄</span></div></summary>
+<div><div><div><span>Bash</span><button>Copier</button></div><pre id="lin-30-0"><code>uname -r
+cat /etc/os-release
+command -v dpkg &amp;&amp; dpkg -l | head
+command -v rpm &amp;&amp; rpm -qa | head
+# Comparer ensuite aux avis éditeur et backports correctifs</code></pre></div><p><strong>Condition :</strong> Une version apparente ancienne peut inclure des correctifs backportés ; le noyau seul ne prouve pas un CVE.</p><div><span>Sources</span><a>CPTS · Linux ↗</a><a>InternalAllTheThings · Linux ↗</a></div></div>
+</details>
+<details id="lin-31">
+<summary><div>LIN / 31</div><div><h3>Polkit / pkexec</h3><p>Service d’autorisation et version</p></div><div><span>Moyenne</span><span>⌄</span></div></summary>
+<div><div><div><span>Bash</span><button>Copier</button></div><pre id="lin-31-0"><code>command -v pkexec
+pkaction --verbose 2&gt;/dev/null | head -n 25
+pkexec --version 2&gt;/dev/null
+ls -l /usr/bin/pkexec</code></pre></div><p><strong>Condition :</strong> Identifier les règles polkit et les avis de sécurité pertinents ; présence de pkexec ≠ vulnérabilité.</p><div><span>Sources</span><a>CPTS · Linux ↗</a></div></div>
+</details>
+<details id="lin-32">
+<summary><div>LIN / 32</div><div><h3>AppArmor / SELinux / seccomp</h3><p>Contrôles MAC et filtres applicables</p></div><div><span>Base</span><span>⌄</span></div></summary>
+<div><div><div><span>Bash</span><button>Copier</button></div><pre id="lin-32-0"><code>command -v aa-status &amp;&amp; aa-status
+command -v getenforce &amp;&amp; getenforce
+grep -E 'Seccomp|NoNewPrivs' /proc/self/status</code></pre></div><p><strong>Condition :</strong> Confirmer les protections du processus ; ne pas déduire une élévation de leur absence seule.</p><div><span>Sources</span><a>InternalAllTheThings · Linux ↗</a></div></div>
+</details>
+<details id="lin-33">
+<summary><div>LIN / 33</div><div><h3>Périmètre root / preuve finale</h3><p>Valider l’identité effective et documenter sans modifier</p></div><div><span>Base</span><span>⌄</span></div></summary>
+<div><div><div><span>Bash</span><button>Copier</button></div><pre id="lin-33-0"><code>id
+whoami
+hostname
+date -Is
+# Consigner les commandes et versions dans les notes de lab</code></pre></div><p><strong>Condition :</strong> Pour les labs, garder les sorties expurgées de secrets et restaurer toute modification faite durant les tests.</p><div><span>Sources</span><a>CPTS · Linux ↗</a><a>Plaintext · Linux ↗</a></div></div>
+</details></div></section></div>
+<div id="empty"><strong>Aucun résultat</strong>Essaie « token », « cron », « sudo », « ACL » ou réinitialise les filtres.</div>
+<section id="sources"><div>Traçabilité</div><h2>Sources originales consultées</h2><p>Synthèse réécrite et dédupliquée à partir des documents ci-dessous. Les liens permettent de consulter les détails, les prérequis et les mises à jour.</p><div><a><span>PEASS-ng · officiel</span><span>↗</span></a><a><span>CPTS · Windows</span><span>↗</span></a><a><span>CPTS · Linux</span><span>↗</span></a><a><span>InternalAllTheThings · Windows</span><span>↗</span></a><a><span>InternalAllTheThings · Linux</span><span>↗</span></a><a><span>Plaintext · Windows</span><span>↗</span></a><a><span>Plaintext · Linux</span><span>↗</span></a><a><span>GTFOBins</span><span>↗</span></a><a><span>LOLBAS</span><span>↗</span></a><a><span>PrivescCheck</span><span>↗</span></a></div></section>
+<footer>Édition du 25 octobre 2026 · Usage pédagogique / audit autorisé · Les techniques évoluent avec les correctifs : confirmer systématiquement les conditions et les versions. Aucun script ou contenu distant n'est chargé par cette page.</footer>
+</main></div>
+
+</body></main></body></html>

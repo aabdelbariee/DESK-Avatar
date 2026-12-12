@@ -1,0 +1,13 @@
+OSCP DESK — RECHERCHE GLOBALE
+
+1. Ouvrir index.html dans Chrome, Safari ou Brave (double clic).
+2. Rechercher une commande ou une technique, exemple : impacket-secretsdump, mimikatz, DCSync, GenericAll, SQLi UNION, sudo.
+3. Les résultats affichent les passages trouvés dans les fichiers, pas seulement les titres.
+4. « Ouvrir la section » ouvre la page d'origine et l'ancre lorsqu'elle existe.
+5. « Voir la fiche » ouvre le lecteur central.
+
+IMPORTANT
+- Le nouveau fichier search_index.js contient un index en lecture seule des pages existantes.
+- Les documents originaux sont conservés octet par octet.
+- Les fichiers HTML générés dynamiquement sans ancres ne permettent pas toujours un saut automatique à la carte; la recherche locale (Cmd+F / Ctrl+F) reste disponible dans la fiche.
+- Pour mettre l'index à jour après ajout de nouveaux fichiers, regénérer le catalogue et son index de recherche.

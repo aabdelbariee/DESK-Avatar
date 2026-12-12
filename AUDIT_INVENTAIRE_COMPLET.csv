@@ -1,0 +1,62 @@
+file,scope,sha256,bytes,processus locaux,actions réseau JS,exécution dynamique JS,détection/audit,intégrations externes URL,scripts HTML,auto-temporisations,automatisation exploitation mentionnée
+AUDIT_KALI.sh,interface/server/tests,933933716592eade464810d3fe51c9ac795626cb8bc28f53513e70a85d181fe2,5773,4,0,0,1,0,0,0,0
+OUVRIR_SUR_KALI.sh,interface/server/tests,30de8a0d52e4e0b427b434b923f58a9298f08f7515d035bdad90d0e509233678,71,0,0,0,0,0,0,0,0
+OUVRIR_SUR_MAC.command,interface/server/tests,e18d13b341fdf52b46958d2fd0568ce38bb63eb5dae7f3ce3779300f92a2b76a,63,0,0,0,0,0,0,0,0
+assets/app.css,interface/server/tests,e528a4fa7f1d73c7c2789e4e237486a3006b582cc2e29b135f0718b7b81e5cba,12273,0,0,0,0,0,0,0,0
+assets/app.js,interface/server/tests,09c2251ac8eacf497e1f13ec4791c7e9684f91ca97f9c65d3c3f4c8987daed4d,26845,0,0,0,0,0,0,2,1
+assets/backend-client.js,interface/server/tests,538230d7ce30d87bdbbca173dad76322b1bc57dadceb38199001a4f761ee92f6,4700,0,3,0,1,0,0,0,0
+assets/bridge-map.js,interface/server/tests,5ac8609eabc0abb5e973cde72dc7ae20e0b6a69320926f08b1fe965f3edd8ce7,104187,0,0,0,0,0,0,0,0
+assets/bridge.js,interface/server/tests,e917c6b59755becb64cfefae2e49d1249e47abba7f645b9fbeb366dff5a9f5a9,2564,0,0,0,0,0,0,1,0
+assets/catalog.js,interface/server/tests,78b6d42a3a849399ec0e5a7fa95ffc62aad4a9cb9935e8808fe1a0b322905622,1321622,25,0,0,0,376,2,0,7
+assets/enrichments.js,interface/server/tests,3866558295c944bec0a347cff7c0b458bd5ad9ca5e10b10429e39c1150f59e62,22916,0,0,0,2,12,0,0,2
+assets/kali_profile.js,interface/server/tests,7a9f34788860eb38b5ee5c25614d20787d2bf036803f232908f7e9eeb4047349,3951,0,0,0,1,0,0,0,0
+assets/live-bridge.js,interface/server/tests,828c8abe607d0d76a9d650899f4695f224a722bf844f3bc74f25c09153c06fcd,6292,0,1,0,0,0,0,0,0
+assets/live.css,interface/server/tests,0bbd4049b58a803ffa5859adee2c108f423fb56c30d494df7ddfc596b07814ea,836,0,0,0,0,0,0,0,0
+assets/mission.css,interface/server/tests,ec46c37642b23682437d863efb3be1d762b5f9928103e647db8b4d9aab140c3d,10331,0,0,0,0,0,0,0,0
+assets/mission.js,interface/server/tests,ea94d07301f491f1878e0ca5829a0247e457537202e1fd8f2dc481b092881a7d,27233,0,1,0,0,4,0,1,0
+assets/spec-console.js,interface/server/tests,244f8f49ff2018995edeb2e1557f395ca84289f2d3847387320586ca8e6e96e6,10700,0,1,0,0,0,0,2,0
+assets/spec.css,interface/server/tests,fec2211e506fa4da5907dd6df013cddaae8e6c9fb1ae8b8c9476fa33aa8328dc,2243,0,0,0,0,0,0,0,0
+assets/variables.js,interface/server/tests,fd7e25bff8776ba10282b87c67a2ddee71bcc028668e8e43888e715976fd4fd3,2542,0,0,0,0,0,0,0,0
+index.html,interface/server/tests,b690beb9fcbd67b0a3b09e9a4e85a6762b0fcec23a20273eaa97a2b6f28675d5,9365,0,0,0,1,0,1,0,0
+lecture/AD_Operations_BloodHound_Impacket_Mimikatz.html,interface/server/tests,279cc258ab2a18c36bb57da665f70374a7cb53688e2e856ae4a1a3ee20202b80,62463,0,0,0,0,12,5,1,0
+lecture/SQLi_Manuel_OSCP.html,interface/server/tests,e8bc6d8841195cd66faab5c96c14be6207ab643ca6b0aca7a6bc2bf498f69ce2,97864,0,0,0,0,15,4,1,8
+lecture/Web_Advanced_OSCP.html,interface/server/tests,efade486562abdac20259280aaee92f8fb63d338a2cda47d33b7e845bb199e91,73691,0,0,0,0,68,4,1,6
+lecture/cheat'/AD.html,interface/server/tests,207db991e2f534ceedf515b5a7d96b40833964f1812ca4d06099b1bce6739fd8,192598,0,0,0,0,6,4,2,0
+lecture/cheat'/BloodHound_AD_CheatSheet_Interactive.html,interface/server/tests,1430a9da1ca65d69bf3be8146a522177ec0d6b77778af54d0003f8acac06d0c0,233770,0,0,0,0,94,4,1,0
+lecture/cheat'/Cheat_Sheet_Active_Directory_Interactive_V2.html,interface/server/tests,517508d6339f3a22bca977ef9efdeeea321b3130b5ef786b976c9fb3ddbdca7d,177501,0,0,0,0,4,4,2,0
+lecture/cheat'/Cheat_Sheet_Linux_Interactive_V2.html,interface/server/tests,1a99cf1e8a11b6d75e4e642f25d164f642211ddc3ce86690e8bb73d44801033d,1876153,16,0,0,0,259,4,2,3
+lecture/cheat'/Cheat_Sheet_Web_Pentest_OSCP.html,interface/server/tests,ec5826feb0532263756445e6d2b816dcc61db072359f38484e764b8f75866bdc,45653,1,0,0,0,20,4,1,4
+lecture/cheat'/Cheat_Sheet_WinPEAS_LinPEAS_Organisee.html,interface/server/tests,fd60549ee1cd170777083eaf0c84167be1316c92585d092a267e8fa4bec39eb3,138988,2,0,0,0,124,4,1,0
+lecture/cheat'/Cheat_Sheet_Windows_Interactive_V2.html,interface/server/tests,1b3ba421c2ed3165e3399e29e2f016196223443adb80491d1879932fa90f3294,2677768,11,0,0,0,284,4,2,3
+lecture/cheat'/INDEX.html,interface/server/tests,6283af4f4fe825f5f7c52ca4c787ec93308b87d6e857ed36a579e1d98d66e1c5,4458,0,0,0,0,0,0,0,0
+lecture/index.html,interface/server/tests,f11f88ffc7425d253df8b07919d6fa59ddfd06c985368a456650b9b4099c71fd,227,0,0,0,0,0,0,0,0
+originaux/AD_Operations_BloodHound_Impacket_Mimikatz.html,sources originales,53a28a8b968247baac6cfc8cf0c887437eb3e2c6b5097b4f412753604d856393,62227,0,0,0,0,12,2,1,0
+originaux/SQLi_Manuel_OSCP.html,sources originales,bb637dd1b3131f134e78f00e928e2ead026d226b429b0f612ac29e3ae3358c3e,97628,0,0,0,0,15,1,1,8
+originaux/Web_Advanced_OSCP.html,sources originales,727800dde94babe7ffd2b478c63890d530da34e24781c050bb236d62337b923d,73455,0,0,0,0,68,1,1,6
+originaux/__MACOSX/cheat'/._AD.html,sources originales,cc8d33fe2f134dd1e23c1323a95ca63e9bf0c176cf54a1bfd979ecc7f51b274b,525,0,0,0,0,1,0,0,0
+originaux/__MACOSX/cheat'/._BloodHound_AD_CheatSheet_Interactive.html,sources originales,b7c21989f7cea92ec3a3a1f4ee3cf6c35b7bc23d13c5459766d6ef951cb218f9,425,0,0,0,0,1,0,0,0
+originaux/__MACOSX/cheat'/._Cheat_Sheet_Active_Directory_Interactive_V2.html,sources originales,2dd0b653a7de594da13521e262d64af85998df9451c6761ab831d23a2d1f9d4c,369,0,0,0,0,1,0,0,0
+originaux/__MACOSX/cheat'/._Cheat_Sheet_Linux_Interactive_V2.html,sources originales,93f05be73efaaa70392911a92d7362105606a222433297c3594e09967c688588,469,0,0,0,0,1,0,0,0
+originaux/__MACOSX/cheat'/._Cheat_Sheet_Web_Pentest_OSCP.html,sources originales,e5df5ea8abc2f447b9a9279263ee3bf59cd197dac9d4fc867ee78d8320d13aa5,211,0,0,0,0,0,0,0,0
+originaux/__MACOSX/cheat'/._Cheat_Sheet_WinPEAS_LinPEAS_Organisee.html,sources originales,b2eb8536fc4f19cf51847495aaa621722badad2e9e27149819f905238bd11484,369,0,0,0,0,1,0,0,0
+originaux/__MACOSX/cheat'/._Cheat_Sheet_Windows_Interactive_V2.html,sources originales,f2bcf91af5aac0d538a8a04992e600521dc2a76c76c66a23b089e59c1a624c42,525,0,0,0,0,1,0,0,0
+originaux/__MACOSX/cheat'/._INDEX.html,sources originales,1d434141d8e31f6fcea45fb8b22055e3f97fe284a149bcb35b855595230e7c0c,525,0,0,0,0,1,0,0,0
+originaux/actualiser_index.py,sources originales,65eddeaf1076bdfce2971fabf7de38e6836339156a4d0e7f0c65eb147321fb68,2881,0,0,0,0,0,1,0,0
+originaux/cheat'/AD.html,sources originales,91fac40c74b107bbcbc167f120cf8033bf9522147243d407acc4ad7123566e2f,192347,0,0,0,0,6,1,2,0
+originaux/cheat'/BloodHound_AD_CheatSheet_Interactive.html,sources originales,d17e40152651d04e28c6d5e5ac973ee9231dc14d2dae5146e382e1c82972d070,233519,0,0,0,0,94,1,1,0
+originaux/cheat'/Cheat_Sheet_Active_Directory_Interactive_V2.html,sources originales,02c1bffc438794846fb7ebbc3f5b8f6845cae591415df18dcc4eb7f089186c8d,177250,0,0,0,0,4,1,2,0
+originaux/cheat'/Cheat_Sheet_Linux_Interactive_V2.html,sources originales,8d286a4a0da8ee7cb1474360e23ac18a539a61b50e6e41acd92cd611f001d179,1875902,16,0,0,0,259,1,2,3
+originaux/cheat'/Cheat_Sheet_Web_Pentest_OSCP.html,sources originales,189923cb0f909bc38a0b6a6d4037ea2924b4b92a15c5dcb2d4ceec95b64bf28e,45402,1,0,0,0,20,1,1,4
+originaux/cheat'/Cheat_Sheet_WinPEAS_LinPEAS_Organisee.html,sources originales,07f5a7d7d763bcd42d523d4e06d7096d14e4c459c74563c9c982a7eb06f15b1f,138737,2,0,0,0,124,1,1,0
+originaux/cheat'/Cheat_Sheet_Windows_Interactive_V2.html,sources originales,6557b04e7360dfef2cfbd867462aef3175329278059efba72baf7397489fa893,2677517,11,0,0,0,284,1,2,3
+originaux/cheat'/INDEX.html,sources originales,6283af4f4fe825f5f7c52ca4c787ec93308b87d6e857ed36a579e1d98d66e1c5,4458,0,0,0,0,0,0,0,0
+originaux/index.html,sources originales,577e8085b466248a776a7b2d8f8658cc54f0845723219b69784f834bd3579a1d,40297,0,0,0,0,0,3,0,0
+originaux/search_index.js,sources originales,268b6f3387e3f63aaae80c85a05a3acd34deb2f705acb0351f798e66e38bc938,1583031,29,0,0,0,583,3,0,15
+server.py,interface/server/tests,c0511efd708121b87445a91ec2ca2e73eee85458312ecda5b8573f5d86f844b9,29790,1,0,0,4,3,0,0,1
+start_local.py,interface/server/tests,0d64507e5e7baef99d0be3f7232e76b1f21180e522a24d5567f1220a66b357d4,974,0,0,0,0,1,0,1,0
+tests/legacy_backend_reference.py,interface/server/tests,480d2f86f0005234c3b159bd8919046571e20d225c31f06c16ef6e437470a4e1,3124,2,0,0,1,1,0,0,0
+tests/test_backup_restore.py,interface/server/tests,34d32e35de2a7332dc704549c2a7dbb9a2bcb7da864477886471539012470d00,1684,1,0,0,0,1,0,0,0
+tests/test_browser_embedded.py,interface/server/tests,50be6853284e05058abf23605600b4ab58b66ebac871c2428c30462dee828ccb,2516,0,0,0,0,0,1,0,0
+tests/test_editor_node.js,interface/server/tests,35c3d3e3526c8bbdb9b90e47c1b7c69015426959002dfca54aae99352093136f,3291,0,0,0,0,0,0,1,0
+tests/test_frontend_node.js,interface/server/tests,ada45512b03882b12db030cdf42c962af4e5aed14a3d07bce131418176141356,3379,0,0,0,0,2,0,1,0
+tests/test_spec_backend.py,interface/server/tests,50f0d9ab3c4ebd2914b43b52890165feeeab7263618ca68afc2471d3a8f2f5f3,6657,2,0,0,0,2,0,0,0

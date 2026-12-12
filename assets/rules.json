@@ -1,0 +1,42 @@
+{
+  "version":"1.0 · manuel, sans conclusion automatique",
+  "decisions":[
+    {"id":"web","label":"Service HTTP ou HTTPS observé","conditions":["Confirmer les ports accessibles","Identifier manuellement les applications et zones authentifiées","Vérifier les paramètres/points d'entrée","Consulter le guide Web selon le résultat"],"terms":["HTTP","gobuster","ffuf","LFI","upload"],"phases":["recon","enum","initial"]},
+    {"id":"ad","label":"Services Active Directory observés (88, 389, 445)","conditions":["Confirmer le nom du domaine / du contrôleur","Contrôler l'accès LDAP/SMB autorisé","Identifier le contexte d'authentification réellement disponible","Consulter les fiches Kerberos et BloodHound"],"terms":["LDAP","Kerberos","BloodHound","windapsearch"],"phases":["enum","ad"]},
+    {"id":"linux","label":"Accès Linux obtenu","conditions":["Vérifier identité et groupes","Relever sudoers, SUID, capabilities, cron et services","Évaluer la configuration et les prérequis","Noter les observations avant tout essai"],"terms":["linpeas","sudo -l","SUID","capabilities"],"phases":["linux-privesc"]},
+    {"id":"windows","label":"Accès Windows obtenu","conditions":["Vérifier le token et les groupes","Examiner services, tâches, ACL et configurations","Relever les privilèges actifs","Choisir une fiche de vérification selon l'indicateur"],"terms":["winpeas","whoami /priv","SeBackupPrivilege","icacls"],"phases":["windows-privesc"]},
+    {"id":"pivot","label":"Sous-réseau interne constaté manuellement","conditions":["Dessiner le chemin des hôtes connus","Vérifier interfaces et routes relevées","Consulter la documentation de pivot appropriée","Noter les ports et dépendances à vérifier manuellement"],"terms":["ligolo","chisel","ssh -L","ip route"],"phases":["pivot"]},
+    {"id":"report","label":"Preuve ou objectif obtenu","conditions":["Consigner les commandes effectivement utilisées","Capturer l'IP cible et le contenu de preuve suivant les règles","Enregistrer la soumission manuelle au panneau OffSec","Revoir le rapport"],"terms":["proof.txt","local.txt","rapport","screenshot"],"phases":["report"]}
+  ],
+  "failures":[
+    {"id":"ldap-dns","pattern":"Failed to resolve LDAP server IP","checks":["Contrôler la résolution du FQDN DC","Vérifier le nom du domaine et le DNS utilisé","Comparer -dc / -ns à la version installée","Vérifier les entrées hosts si approprié"],"query":"BloodHound LDAP"},
+    {"id":"logon","pattern":"STATUS_LOGON_FAILURE","checks":["Vérifier contexte domaine/local","Vérifier les identifiants saisis et leur format","Revoir NTLM/Kerberos et les restrictions de compte","Ne pas répéter automatiquement les tentatives"],"query":"NTLM logon"},
+    {"id":"winrm","pattern":"WinRM authentication failed","checks":["Vérifier 5985/5986 dans les observations","Vérifier l'appartenance au groupe approprié","Contrôler le domaine et le format utilisateur","Consulter la fiche WinRM"],"query":"WinRM"},
+    {"id":"python","pattern":"No such file or directory: ./GetNPUsers.py","checks":["Vérifier si Impacket est installé dans le profil Kali (audit réalisé avant examen)","Utiliser le lanceur moderne impacket-GetNPUsers si disponible","Ne pas supposer que le script Python réside dans le dossier courant"],"query":"GetNPUsers"},
+    {"id":"permission","pattern":"Permission denied","checks":["Distinguer refus de lecture, d'exécution et ACL","Vérifier propriétaire, permissions et contexte","Examiner les protections et les prérequis documentés","Éviter les modifications non nécessaires"],"query":"permissions"},
+    {"id":"time","pattern":"Connection timed out","checks":["Contrôler l'IP et le port de la machine sélectionnée","Revoir les observations réseau connues","Contrôler l'interface VPN et les routes documentées","Distinguer filtrage réseau et service indisponible"],"query":"network"}
+  ],
+  "permissions":[
+    {"name":"GenericAll","effect":"Contrôle étendu sur l'objet AD selon son type","checks":["Objet cible exact","Périmètre des ACL effectives","Relations d'héritage et restrictions"],"query":"GenericAll"},
+    {"name":"GenericWrite","effect":"Modification de certaines propriétés d'un objet","checks":["Attributs modifiables","Type d'objet","Protection des attributs sensibles"],"query":"GenericWrite"},
+    {"name":"WriteDacl","effect":"Modification de la DACL d'un objet","checks":["DACL actuelle","Effet attendu","Réversibilité des changements"],"query":"WriteDacl"},
+    {"name":"WriteOwner","effect":"Modification possible du propriétaire","checks":["Contrôle exact de l'objet","Droits résultants","Procédure de retour arrière"],"query":"WriteOwner"},
+    {"name":"AddMember","effect":"Gestion des membres d'un groupe","checks":["Groupe cible et portée","Permission effective","Effets secondaires"],"query":"AddMember"},
+    {"name":"DCSync","effect":"Droits de réplication sensibles","checks":["Présence des droits de réplication nécessaires","Périmètre domaine","Autorisation et impact des opérations"],"query":"DCSync"},
+    {"name":"AllowedToDelegate","effect":"Relation de délégation Kerberos","checks":["Type de délégation","Comptes et SPN","Contexte d'authentification"],"query":"delegation"}
+  ],
+  "privesc":[
+    {"name":"SeBackupPrivilege","platform":"Windows","checks":["Privilège présent dans le token","Activation et contexte de processus","Méthodes de sauvegarde et protections applicables"],"query":"SeBackupPrivilege"},
+    {"name":"SeImpersonatePrivilege","platform":"Windows","checks":["Token et privilège actif","Version Windows et protections","Conditions d'impersonation réelles"],"query":"SeImpersonatePrivilege"},
+    {"name":"Writable Service","platform":"Windows","checks":["Compte du service","ACL effectives binaire + dossier","Permissions de modification et de redémarrage"],"query":"service permissions"},
+    {"name":"SUID","platform":"Linux","checks":["Propriétaire réel et mode SUID","Fonctions du binaire","Restrictions et environnement"],"query":"SUID"},
+    {"name":"sudo NOPASSWD","platform":"Linux","checks":["Entrée exacte sudoers","Arguments et binaire autorisés","Comportement du programme"],"query":"sudo NOPASSWD"},
+    {"name":"Capabilities","platform":"Linux","checks":["Capability effective","Namespaces et confinement","Fonctions utilisées par le binaire"],"query":"capabilities"},
+    {"name":"Cron/systemd writable","platform":"Linux","checks":["Identité du service ou job","ACL script et dossier","Conditions d'exécution réelles"],"query":"cron"}
+  ],
+  "historical":[{"old":"./GetNPUsers.py","now":"impacket-GetNPUsers","note":"Dépend des lanceurs installés ; non testé sur ton Kali"},
+    {"old":"./GetUserSPNs.py","now":"impacket-GetUserSPNs","note":"Vérifier les options dans la version locale avant usage"},
+    {"old":"./secretsdump.py","now":"impacket-secretsdump","note":"Syntaxe dépend du mode d'authentification ; référence uniquement"},
+    {"old":"crackmapexec","now":"nxc","note":"L'alternative dépend de NetExec installé et de son aide"},
+    {"old":"bloodhound-python","now":"bloodhound-ce-python (CE) ou bloodhound-python (Legacy)","note":"Choisir suivant la version de BloodHound ; ne pas substituer automatiquement"}]
+}

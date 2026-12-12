@@ -1,0 +1,32 @@
+{
+  "catalogue_total": 3091,
+  "categories": {
+    "Web": 173,
+    "Active Directory": 417,
+    "Linux": 1030,
+    "Privilege Escalation": 76,
+    "Windows": 1367,
+    "Compatibilité Kali": 27,
+    "OSCP": 1
+  },
+  "blocs_identiques_en_plus": 821,
+  "motifs_signales": {
+    "ip_litterale": 253,
+    "parametres_exemple": 842,
+    "placeholder_generique": 113,
+    "outil_oscp_restreint": 3,
+    "ancien_lanceur_impacket": 26,
+    "python2_historique": 6,
+    "crackmapexec_historique": 12
+  },
+  "environnements_deduits": {
+    "Bash/Kali probable": 781,
+    "Linux/Kali (à confirmer)": 1037,
+    "CMD probable": 103,
+    "PowerShell probable": 224,
+    "À confirmer": 32,
+    "Windows (à confirmer)": 914
+  },
+  "hash_catalogue_sha256": "66ffbef5427ff20a3d3f509416d4f30c13c23b337211fb99054ed78b92758b9d",
+  "statut": "audit statique documentaire; aucune commande n’a été exécutée ni syntaxe individuelle validée"
+}

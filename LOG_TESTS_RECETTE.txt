@@ -1,0 +1,67 @@
+== Backend et phases: tests historiques ==
+test_01_local_only_and_private_denial (test_exam_safe.ExamSafeTests.test_01_local_only_and_private_denial) ... ok
+test_02_profiles_isolated_and_persistent (test_exam_safe.ExamSafeTests.test_02_profiles_isolated_and_persistent) ... ok
+test_03_edit_persist_reset_and_export (test_exam_safe.ExamSafeTests.test_03_edit_persist_reset_and_export) ... ok
+test_04_validation (test_exam_safe.ExamSafeTests.test_04_validation) ... ok
+test_05_zero_command_execution_api (test_exam_safe.ExamSafeTests.test_05_zero_command_execution_api) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.044s
+
+OK
+test_all_originals_not_served_and_no_execute_endpoint (test_phases.PhaseAPITests.test_all_originals_not_served_and_no_execute_endpoint) ... ok
+test_invalid_phases_rejected (test_phases.PhaseAPITests.test_invalid_phases_rejected) ... ok
+test_migration_keeps_old_edit (test_phases.PhaseAPITests.test_migration_keeps_old_edit) ... ok
+test_phase_multiselect_persistence_and_export (test_phases.PhaseAPITests.test_phase_multiselect_persistence_and_export) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.151s
+
+OK
+test_guardrails (test_final_backend.Workbench.test_guardrails) ... ok
+test_profile_isolation (test_final_backend.Workbench.test_profile_isolation) ... ok
+test_record_revision_restore (test_final_backend.Workbench.test_record_revision_restore) ... ok
+test_snapshot_restoration (test_final_backend.Workbench.test_snapshot_restoration) ... ok
+test_workflow_and_report (test_final_backend.Workbench.test_workflow_and_report) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.007s
+
+OK
+== Recette nouvelle HTTP SQLite ==
+test_a_delete_profile_cleans_legacy_and_workbench (test_recette_backend.Recette.test_a_delete_profile_cleans_legacy_and_workbench) ... ok
+test_b_full_export_import_restores_all_workspaces (test_recette_backend.Recette.test_b_full_export_import_restores_all_workspaces) ... ok
+test_c_invalid_endpoints_and_invalid_import (test_recette_backend.Recette.test_c_invalid_endpoints_and_invalid_import) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.907s
+
+OK
+== JS pur et analyse statique ==
+PASS: interpolation, missing secrets, isolated profiles, OSCP copy guard
+PASS phases: multiple tags, combined search, category, old migration inheritance, persisted selection
+== Chromium: lance si Playwright est present ==
+count: 3 091 errors: [] body: OSCP DESK
+EXAM SAFE · HORS LIGNE
+ESPACE DE TRAVAIL
+⌂   Tableau de bord
+⌕   Toutes les commandes
+3 091
+☆   Favoris
+▤   Guides statiques
+◈   Atelier de mission
+COLLECTIONS
+Active Directory
+417
+Compatibilité Kali
+27
+Linux
+1030
+OSCP
+1
+Privilege Escalatio
+BROWSER EXT PASS: profils A/B, copier, phase, recherche, modifier, annuler, navigation
+BROWSER PASS: 8 tabs, machine, record, checklist, AD, diff, snapshot, variable sync, palette
+Mobile overflow: 0 px
+
+RECAP: fin de la recette automatisée (non offensif).

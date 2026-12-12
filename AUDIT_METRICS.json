@@ -1,0 +1,17 @@
+{
+  "audited_source_files": 61,
+  "original_files_preserved": 28,
+  "static_guides": 10,
+  "catalog_entries": 3091,
+  "restricted_copy_candidates": 0,
+  "signals_total": {
+    "processus locaux": 124,
+    "actions réseau JS": 6,
+    "exécution dynamique JS": 0,
+    "détection/audit": 11,
+    "intégrations externes URL": 2764,
+    "scripts HTML": 63,
+    "auto-temporisations": 37,
+    "automatisation exploitation mentionnée": 74
+  }
+}

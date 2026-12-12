@@ -1,0 +1,31 @@
+{
+  "existing_files_unchanged": 75,
+  "changed_visual_refs": [
+    "guides/d01.html",
+    "guides/d02.html",
+    "guides/d03.html",
+    "guides/d04.html",
+    "guides/d05.html",
+    "guides/d06.html",
+    "guides/d07.html",
+    "guides/d08.html",
+    "guides/d09.html",
+    "guides/d10.html",
+    "index.html",
+    "mission.html",
+    "server.py"
+  ],
+  "new_files": [
+    "DESIGN_CYBERPUNK_FR.md",
+    "assets/cyberpunk.css",
+    "branding/neon-monk-favicon.png",
+    "branding/neon-monk-poster.webp",
+    "branding/neon-monk.png",
+    "tests/test_cyberpunk_visual.py"
+  ],
+  "originals_sha_identical": 28,
+  "guide_visible_text_identical": 10,
+  "catalog_sha_identical": true,
+  "javascript_and_business_logic_sha_identical": true,
+  "sqlite_sha_identical": true
+}

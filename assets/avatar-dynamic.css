@@ -1,0 +1,13 @@
+/* DESK Avatar v2 - extension locale, alignée au thème Cyberpunk. */
+.vault-panel{margin-top:12px;border-color:#a32131!important}
+.vault-panel .panel-head{flex-wrap:wrap}
+.vault-panel .panel-body{padding:15px 16px}
+.vault-actions{display:flex;align-items:end;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.vault-actions .btn{margin:0}
+.vault-generated{margin-top:12px;border-top:1px solid #713038;padding-top:12px}
+.vault-generated h3{font-size:13px;color:#ffcd83;margin:5px 0}
+.vault-command{display:grid;grid-template-columns:1fr auto;gap:12px;padding:10px 0;border-bottom:1px solid #57272b;align-items:center}
+.vault-command code{display:block;overflow-wrap:anywhere;color:#5adcf2;margin-top:3px;font-size:11px}
+#vaultState{flex-shrink:0}
+#vaultCount{margin-bottom:12px}
+@media(max-width:680px){.vault-command{grid-template-columns:1fr}.vault-panel{margin-top:10px}}

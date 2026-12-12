@@ -1,0 +1,32 @@
+OSCP DESK — Bibliothèque HTML hors ligne
+=========================================
+
+DÉMARRAGE
+1. Décompresse OSCP_Bibliotheque_Web.zip (garde tous les dossiers).
+2. Ouvre index.html avec Chrome, Safari ou Firefox.
+3. Recherche un fichier ou sélectionne une catégorie.
+4. Clique sur « Consulter » pour le lire dans le portail, ou sur « Ouvrir l’original » pour voir la page directement.
+5. Le bouton « Accueil » permet de revenir à l'index sans fermer le navigateur.
+
+CONTENU ET INTÉGRITÉ
+- Tous les fichiers du ZIP original sont conservés, sans modification de leurs octets.
+- Le dossier d'origine "cheat'" et les métadonnées __MACOSX sont conservés.
+- Un nouveau fichier index.html est créé à la racine, sans remplacer l'ancien INDEX.html.
+- Le tableau de bord indexe les 8 documents HTML présents dans l'archive source.
+- Les liens externes des documents restent inchangés. Des liens vers des fichiers non fournis dans l'archive originale peuvent ne pas fonctionner.
+- Aucun serveur ni bibliothèque externe requis.
+
+POUR AJOUTER PLUS DE FICHIERS
+Copie-les dans "cheat'/" (ou un sous-dossier), puis lance :
+   python3 actualiser_index.py
+Ce script met à jour uniquement le catalogue de index.html et ne modifie pas les autres fichiers.
+Il fonctionne avec Python 3 sans dépendance supplémentaire.
+
+
+MISE À JOUR — WEB & SQL INJECTION (25/10/2026)
+- SQLi_Manuel_OSCP.html : guide spécifique SQL Injection, organisé par familles de tests manuels.
+- Web_Advanced_OSCP.html : panorama élargi des vulnérabilités Web.
+- Le catalogue du nouveau index.html permet l’accès direct aux deux suppléments.
+- Les huit pages HTML originales du ZIP initial restent intactes, ainsi que toute l’archive initiale.
+- Ces fiches sont prévues pour préparer l’OSCP hors examen et ne comportent aucune automatisation d’exploitation.
+- Vérifier les règles OffSec au début de l’examen.

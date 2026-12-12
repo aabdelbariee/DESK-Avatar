@@ -1,0 +1,31 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DESK Avatar v2 · Mission Workspace</title><link rel="icon" href="/branding/neon-monk-favicon.png"><link rel="stylesheet" href="/assets/mission.css"><link rel="stylesheet" href="/assets/cyberpunk.css"><script src="/assets/search.js" defer></script><script src="/assets/mission.js" defer></script></head><body>
+<div class="shell"><aside class="side">
+ <div class="brand"><img class="mission-avatar" src="/branding/neon-monk.png" alt="Icône DESK Avatar v2"><div><b>DESK Avatar v2</b><small>EXAM SAFE · MANUEL</small></div></div>
+ <div class="navhead">TRAVAIL</div>
+ <a class="navlink" href="/">⌂ &nbsp; Bibliothèque et variables</a>
+ <button class="navlink active" data-view="overview">◈ &nbsp; Vue mission</button>
+ <button class="navlink" data-view="palette">⌕ &nbsp; Command Palette</button>
+ <button class="navlink" data-view="decision">◇ &nbsp; What Next?</button>
+ <button class="navlink" data-view="preflight">✓ &nbsp; Command Preflight</button>
+ <button class="navlink" data-view="failures">! &nbsp; Failure Navigator</button>
+ <div class="navhead">DOCUMENTATION</div>
+ <button class="navlink" data-view="matcher">▥ &nbsp; Evidence Matcher</button>
+ <button class="navlink" data-view="ad">⬡ &nbsp; AD Permission Matrix</button>
+ <button class="navlink" data-view="privesc">⇧ &nbsp; PrivEsc Signals</button>
+ <button class="navlink" data-view="diff">≠ &nbsp; Results Diff</button>
+ <div class="navhead">SUIVI</div>
+ <button class="navlink" data-view="machines">▦ &nbsp; Machines & notes</button>
+ <button class="navlink" data-view="workflow">☑ &nbsp; Workflow & preuves</button>
+ <button class="navlink" data-view="attempts">◷ &nbsp; Journal & timebox</button>
+ <button class="navlink" data-view="pivot">⇄ &nbsp; Pivot Planner</button>
+ <button class="navlink" data-view="recovery">⟲ &nbsp; Session & sauvegardes</button>
+ <button class="navlink" data-view="compliance">⚑ &nbsp; Compliance Guard</button>
+ <button class="navlink" data-view="report">▣ &nbsp; Rapport de lab</button>
+ <div class="footer">● 127.0.0.1 · Local seulement<br><small>Aucune IA · Aucune exécution · Aucun scan intégré</small></div>
+ </aside>
+ <div class="right"><header class="top"><div class="crumb">DESK Avatar v2 <span>›</span> <b id="currentTitle">Vue mission</b></div><div class="topctrl"><label>Lab <select id="profile"></select></label><label>Machine <select id="machine"></select></label><button id="paletteQuick" class="btn ghost" title="Ctrl / ⌘ + K">⌕ Recherche <kbd>⌘K</kbd></button><a class="btn teal" href="/">Cheat sheets</a></div></header>
+ <main id="content"><div class="loading">Chargement local…</div></main>
+ </div></div>
+ <div id="modal" class="modal" hidden><div class="modal-box"><div class="modal-head"><h3 id="modalTitle">Modifier</h3><button id="closeModal" class="btn">Fermer</button></div><form id="dataForm"></form></div></div>
+ <div id="toast" class="toast" role="status" hidden></div>
+</body></html>

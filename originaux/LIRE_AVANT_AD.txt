@@ -1,0 +1,8 @@
+OSCP DESK — AD OPERATIONS
+
+1. Ouvrir index.html dans Chrome/Brave/Safari (hors ligne).
+2. Cliquer Active Directory > AD Operations.
+3. Entrer les variables de lab et utiliser Copier adapté.
+4. Les commandes ne sont jamais exécutées automatiquement.
+5. Aucun fichier original de votre archive n’a été modifié.
+6. Sections de modification d’objets et secrets réservées aux labs autorisés.

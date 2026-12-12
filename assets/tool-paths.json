@@ -1,0 +1,127 @@
+{
+  "root": "/home/kali/Desktop/script",
+  "as_of": "2026-10-26",
+  "origin": "Audit Kali utilisateur + declarations explicites",
+  "paths": [
+    {
+      "id": "linpeas",
+      "name": "LinPEAS",
+      "relative": "linux/enumeration/linpeas.sh",
+      "evidence": "Kali audit 26/10: present, executable",
+      "environment": "Linux cible",
+      "verified": true
+    },
+    {
+      "id": "pspy64",
+      "name": "pspy64",
+      "relative": "linux/enumeration/pspy64",
+      "evidence": "Kali audit 26/10: present, executable",
+      "environment": "Linux cible",
+      "verified": true
+    },
+    {
+      "id": "pspy32",
+      "name": "pspy32",
+      "relative": "linux/enumeration/pspy32",
+      "evidence": "Kali audit 26/10: present, executable",
+      "environment": "Linux cible",
+      "verified": true
+    },
+    {
+      "id": "chisel_linux",
+      "name": "Chisel Linux amd64",
+      "relative": "linux/pivot/chisel_1.13.0_linux_amd64",
+      "evidence": "Kali audit 26/10: present, executable",
+      "environment": "Linux",
+      "verified": true
+    },
+    {
+      "id": "ligolo_agent_linux",
+      "name": "Ligolo agent Linux",
+      "relative": "linux/pivot/ligolo-ng_agent_0.9.2_linux_amd64",
+      "evidence": "Kali audit 26/10: present, executable",
+      "environment": "Linux",
+      "verified": true
+    },
+    {
+      "id": "ligolo_proxy_linux",
+      "name": "Ligolo proxy Linux",
+      "relative": "linux/pivot/ligolo-ng_proxy_0.9.2_linux_amd64",
+      "evidence": "Kali audit 26/10: present, executable",
+      "environment": "Kali",
+      "verified": true
+    },
+    {
+      "id": "adrecon",
+      "name": "ADRecon PowerShell",
+      "relative": "ADRecon/ADRecon.ps1",
+      "evidence": "Kali audit 26/10: present; execution Windows non testee",
+      "environment": "PowerShell",
+      "verified": true
+    },
+    {
+      "id": "nishang_module",
+      "name": "Nishang module",
+      "relative": "nishang/nishang.psm1",
+      "evidence": "Kali audit 26/10: present; execution Windows non testee",
+      "environment": "PowerShell",
+      "verified": true
+    },
+    {
+      "id": "juicypotato",
+      "name": "JuicyPotato",
+      "relative": "JuicyPotato.exe",
+      "evidence": "Kali audit 26/10: present; exe Windows non teste",
+      "environment": "Windows",
+      "verified": true
+    },
+    {
+      "id": "winpeas",
+      "name": "WinPEAS x64",
+      "relative": "windows/enumeration/winPEASx64.exe",
+      "evidence": "Chemin declare utilisateur; fichier individuel non verifie",
+      "environment": "Windows",
+      "verified": false
+    },
+    {
+      "id": "mimikatz",
+      "name": "Mimikatz x64",
+      "relative": "windows/credentials/mimikatz/x64/mimikatz.exe",
+      "evidence": "Chemin declare utilisateur; fichier individuel non verifie",
+      "environment": "Windows",
+      "verified": false
+    },
+    {
+      "id": "powerup",
+      "name": "PowerUp.ps1",
+      "relative": "PowerSploit/Privesc/PowerUp.ps1",
+      "evidence": "PowerSploit symlink declare cree 26/10; fichier individuel non verifie",
+      "environment": "PowerShell",
+      "verified": false
+    },
+    {
+      "id": "nishang_tcp",
+      "name": "Invoke-PowerShellTcp",
+      "relative": "nishang/Shells/Invoke-PowerShellTcp.ps1",
+      "evidence": "Emplacement habituel; fichier individuel non verifie",
+      "environment": "PowerShell",
+      "verified": false
+    },
+    {
+      "id": "chisel_windows",
+      "name": "Chisel Windows amd64",
+      "relative": "windows/pivot/chisel_windows_amd64.exe",
+      "evidence": "Chemin declare utilisateur; fichier individuel non verifie",
+      "environment": "Windows",
+      "verified": false
+    },
+    {
+      "id": "ligolo_windows",
+      "name": "Ligolo agent Windows",
+      "relative": "windows/pivot/ligolo-agent_windows_amd64.exe",
+      "evidence": "Chemin declare utilisateur; fichier individuel non verifie",
+      "environment": "Windows",
+      "verified": false
+    }
+  ]
+}

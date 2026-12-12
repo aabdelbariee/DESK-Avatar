@@ -1,0 +1,23 @@
+﻿id,titre,nb_corrections,type,shell
+d09:pre13,7.1 Tous les ports,1,lanceur Impacket moderne,a verifier manuellement pour les scripts offensifs
+d09:pre14,7.1 Tous les ports,1,lanceur Impacket moderne,a verifier manuellement pour les scripts offensifs
+d09:pre23,18.1 Kerberos avec Kerbrute,1,lanceur Impacket moderne,a verifier manuellement pour les scripts offensifs
+d09:pre25,18.1 Kerberos avec Kerbrute,1,lanceur Impacket moderne,a verifier manuellement pour les scripts offensifs
+d09:pre51,18.1 Kerberos avec Kerbrute,1,lanceur Impacket moderne,a verifier manuellement pour les scripts offensifs
+d09:pre53,18.1 Kerberos avec Kerbrute,1,lanceur Impacket moderne,a verifier manuellement pour les scripts offensifs
+d09:pre65,18.1 Kerberos avec Kerbrute,1,lanceur Impacket moderne,a verifier manuellement pour les scripts offensifs
+d09:pre76,Kerberoast candidates,1,lanceur Impacket moderne,a verifier manuellement pour les scripts offensifs
+d09:pre77,AS-REP candidates,1,lanceur Impacket moderne,a verifier manuellement pour les scripts offensifs
+d09:pre83,Kerberoast,1,lanceur Impacket moderne,a verifier manuellement pour les scripts offensifs
+d09:pre85,AS-REP,1,lanceur Impacket moderne,a verifier manuellement pour les scripts offensifs
+d09:pre97,Pass-the-Hash,1,lanceur Impacket moderne,a verifier manuellement pour les scripts offensifs
+d10:pre691,8. Exemple depuis Linux avec secretsdump.py,1,lanceur Impacket moderne,a verifier manuellement pour les scripts offensifs
+d10:pre860,PSExec — 3 variantes réunies,1,lanceur Impacket moderne,a verifier manuellement pour les scripts offensifs
+d10:pre861,PSExec — 3 variantes réunies,1,lanceur Impacket moderne,a verifier manuellement pour les scripts offensifs
+d10:pre881,WMIExec — SRC-001,1,lanceur Impacket moderne,a verifier manuellement pour les scripts offensifs
+d10:pre921,Shadow Copies — SRC-001,1,lanceur Impacket moderne,a verifier manuellement pour les scripts offensifs
+d10:pre931,Automatisé — 3 variantes réunies,1,lanceur Impacket moderne,a verifier manuellement pour les scripts offensifs
+d10:pre978,Relation de confiance parent-enfant — SRC-001,1,lanceur Impacket moderne,a verifier manuellement pour les scripts offensifs
+d10:pre1115,AS-REP Roasting — 3 variantes réunies,1,lanceur Impacket moderne,a verifier manuellement pour les scripts offensifs
+d10:pre1121,Kerberoasting — 2 variantes réunies,1,lanceur Impacket moderne,a verifier manuellement pour les scripts offensifs
+d06:pre602,Énumération Linux — SRC-004,1,fermeture guillemet Python/Bash,bash -n accepté; effet cible jamais exécuté
